@@ -8,6 +8,74 @@
     if (text !== undefined) node.textContent = text;
     return node;
   };
+  const progressKey = 'teetalk-english-conversation-progress';
+  let progressNotice;
+  let storageErrorMessage = '';
+  let quizState;
+  let progress = { completed: [], scores: {}, lastVisited: '' };
+
+  const announceStorageError = (error) => {
+    console.error('Unable to save lesson progress:', error);
+    storageErrorMessage = 'Progress could not be saved in this browser. You can still complete the lesson.';
+    if (progressNotice) {
+      progressNotice.textContent = storageErrorMessage;
+      progressNotice.hidden = false;
+    }
+  };
+
+  const readProgress = () => {
+    try {
+      const saved = window.localStorage.getItem(progressKey);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.completed) && parsed.scores && typeof parsed.scores === 'object') {
+          progress = parsed;
+        } else {
+          throw new Error('Saved lesson progress has an unexpected format.');
+        }
+      }
+    } catch (error) {
+      announceStorageError(error);
+    }
+  };
+
+  const saveProgress = () => {
+    try {
+      window.localStorage.setItem(progressKey, JSON.stringify(progress));
+    } catch (error) {
+      announceStorageError(error);
+    }
+  };
+
+  const recordQuizAnswer = (card, correct) => {
+    if (!quizState || card.dataset.quizRecorded) return;
+    card.dataset.quizRecorded = 'true';
+    quizState.answered += 1;
+    if (correct) quizState.correct += 1;
+    progress.scores[quizState.lessonId] = {
+      correct: quizState.correct,
+      answered: quizState.answered,
+      total: quizState.total
+    };
+    saveProgress();
+    const score = document.getElementById('lesson-score');
+    if (score) score.textContent = `Quiz score: ${quizState.correct} / ${quizState.total} (${quizState.answered} answered)`;
+  };
+
+  const speakText = (text, feedback) => {
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+      feedback.textContent = 'Audio playback is not supported in this browser. Use the pronunciation guide or transcript.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.88;
+    utterance.onerror = () => { feedback.textContent = 'Audio playback was unavailable. Please try again.'; };
+    window.speechSynthesis.speak(utterance);
+    feedback.textContent = 'Playing American English audio…';
+    utterance.onend = () => { feedback.textContent = 'Audio finished. Listen again or say the phrase aloud.'; };
+  };
 
   const addParagraphs = (parent, paragraphs, className) => {
     (paragraphs || []).forEach((text) => parent.append(element('p', className, text)));
@@ -28,6 +96,12 @@
     content.append(element('p', 'kicker', 'Lesson introduction'));
     content.append(element('h2', '', data.introduction.heading));
     addParagraphs(content, data.introduction.paragraphs);
+    if (data.objectives && data.objectives.length) {
+      content.append(element('h3', 'subsection-title', 'Learning objectives'));
+      const objectives = element('ul', 'objective-list');
+      data.objectives.forEach((objective) => objectives.append(element('li', '', objective)));
+      content.append(objectives);
+    }
     section.append(content);
     return section;
   };
@@ -36,11 +110,13 @@
     const grid = element('div', 'lesson-card-grid');
     section.items.forEach((item) => {
       const card = makeCard('lesson-content-card vocabulary-card', item.term);
-      const intensity = element('span', 'intensity-label', `Intensity: ${item.intensity}`);
-      card.append(intensity);
-      card.append(element('p', '', item.definition));
+      if (item.intensity) card.append(element('span', 'intensity-label', `Intensity: ${item.intensity}`));
+      if (item.meaningVi) card.append(element('p', 'translation-line', item.meaningVi));
+      if (item.pronunciation) card.append(element('p', 'pronunciation-line', `American English: ${item.pronunciation}`));
+      if (item.definition) card.append(element('p', '', item.definition));
       const example = element('blockquote', 'lesson-example', `“${item.example}”`);
       card.append(example);
+      if (item.exampleVi) card.append(element('p', 'translation-line', item.exampleVi));
       if (item.note) card.append(element('p', 'lesson-note', item.note));
       grid.append(card);
     });
@@ -52,7 +128,8 @@
     section.items.forEach((item) => {
       const card = makeCard('lesson-content-card expression-card', item.expression);
       const details = element('dl', 'expression-details');
-      [['Meaning', item.meaning], ['When to use it', item.context], ['Tone', item.tone]].forEach(([label, value]) => {
+      [['Meaning', item.meaning], ['Vietnamese', item.meaningVi], ['When to use it', item.context], ['Tone', item.tone]].forEach(([label, value]) => {
+        if (!value) return;
         details.append(element('dt', '', label), element('dd', '', value));
       });
       card.append(details);
@@ -79,6 +156,40 @@
     const wrapper = element('div', 'lesson-stack');
     wrapper.append(grid, guidance, practice);
     return wrapper;
+  };
+
+  const renderPronunciation = (section) => {
+    const list = element('div', 'lesson-stack');
+    section.items.forEach((item) => {
+      const card = makeCard('lesson-content-card pronunciation-card', item.phrase);
+      card.append(element('p', 'pronunciation-line', item.phonetic));
+      if (item.guide) card.append(element('p', '', item.guide));
+      if (item.meaningVi) card.append(element('p', 'translation-line', item.meaningVi));
+      const feedback = element('p', 'audio-feedback');
+      feedback.setAttribute('aria-live', 'polite');
+      const play = element('button', 'button button-primary', 'Listen to American English');
+      play.type = 'button';
+      play.addEventListener('click', () => speakText(item.phrase, feedback));
+      card.append(play, feedback);
+      list.append(card);
+    });
+    return list;
+  };
+
+  const renderGrammar = (section) => {
+    const card = makeCard('lesson-content-card grammar-card');
+    if (section.rule) card.append(element('p', '', section.rule));
+    if (section.structure) card.append(element('p', 'grammar-structure', section.structure));
+    const examples = element('div', 'grammar-examples');
+    section.examples.forEach((item) => {
+      const example = element('div', 'grammar-example');
+      example.append(element('strong', '', item.english));
+      if (item.vietnamese) example.append(element('span', 'translation-line', item.vietnamese));
+      examples.append(example);
+    });
+    card.append(examples);
+    if (section.note) card.append(element('p', 'lesson-note', section.note));
+    return card;
   };
 
   const renderDialogue = (section) => {
@@ -133,6 +244,7 @@
         button.type = 'button';
         button.addEventListener('click', () => {
           const correct = optionIndex === item.correctIndex;
+          recordQuizAnswer(card, correct);
           options.querySelectorAll('button').forEach((choice, index) => {
             choice.disabled = true;
             if (index === item.correctIndex) choice.classList.add('correct');
@@ -177,6 +289,7 @@
           return;
         }
         const correct = item.answers.some((expected) => normalizeAnswer(expected) === answer);
+        recordQuizAnswer(card, correct);
         feedback.textContent = correct
           ? `Correct. ${item.explanation}`
           : `Not quite. A suitable answer is “${item.answers[0]}”. ${item.explanation}`;
@@ -190,6 +303,142 @@
       list.append(card);
     });
     return list;
+  };
+
+  const renderMatching = (section) => {
+    const list = element('div', 'lesson-stack');
+    const card = makeCard('lesson-content-card matching-card', 'Match the expressions');
+    const rows = element('div', 'matching-list');
+    section.pairs.forEach((pair) => {
+      const row = element('label', 'matching-row');
+      row.append(element('span', '', pair.prompt));
+      const select = element('select', 'fill-input');
+      select.setAttribute('aria-label', `Match for ${pair.prompt}`);
+      const placeholder = element('option', '', 'Choose a meaning');
+      placeholder.value = '';
+      select.append(placeholder);
+      section.options.forEach((option) => {
+        const choice = element('option', '', option.text);
+        choice.value = option.value;
+        select.append(choice);
+      });
+      row.append(select);
+      row.dataset.answer = pair.answer;
+      rows.append(row);
+    });
+    const check = element('button', 'button button-primary', 'Check Matches');
+    check.type = 'button';
+    const feedback = element('p', 'quiz-feedback');
+    feedback.setAttribute('aria-live', 'polite');
+    check.addEventListener('click', () => {
+      const answers = [...rows.querySelectorAll('.matching-row')];
+      if (answers.some((row) => !row.querySelector('select').value)) {
+        feedback.textContent = 'Choose a meaning for every expression before checking.';
+        feedback.className = 'quiz-feedback error';
+        return;
+      }
+      const correct = answers.filter((row) => row.querySelector('select').value === row.dataset.answer).length;
+      recordQuizAnswer(card, correct === answers.length);
+      feedback.textContent = `${correct} of ${answers.length} matches correct. Review the expressions and try saying them aloud.`;
+      feedback.className = `quiz-feedback ${correct === answers.length ? 'success' : 'error'}`;
+      answers.forEach((row) => row.querySelector('select').disabled = true);
+      check.disabled = true;
+    });
+    card.append(rows, check, feedback);
+    list.append(card);
+    return list;
+  };
+
+  const renderOrdering = (section) => {
+    const card = makeCard('lesson-content-card ordering-card', section.instruction);
+    const list = element('ol', 'word-order-list');
+    const words = section.words.slice();
+    const renderWords = () => {
+      list.replaceChildren();
+      words.forEach((word, index) => {
+        const row = element('li', 'word-order-row');
+        row.append(element('span', 'word-chip', word));
+        const controls = element('span', 'word-order-controls');
+        [['Move up', -1], ['Move down', 1]].forEach(([label, direction]) => {
+          const button = element('button', 'word-move-button', label);
+          button.type = 'button';
+          button.setAttribute('aria-label', `Move ${word} ${direction < 0 ? 'up' : 'down'}`);
+          button.disabled = index + direction < 0 || index + direction >= words.length;
+          button.addEventListener('click', () => {
+            const target = index + direction;
+            [words[index], words[target]] = [words[target], words[index]];
+            renderWords();
+          });
+          controls.append(button);
+        });
+        row.append(controls);
+        list.append(row);
+      });
+    };
+    renderWords();
+    const check = element('button', 'button button-primary', 'Check Sentence');
+    check.type = 'button';
+    const feedback = element('p', 'quiz-feedback');
+    feedback.setAttribute('aria-live', 'polite');
+    check.addEventListener('click', () => {
+      const correct = words.join(' ') === section.answer.join(' ');
+      recordQuizAnswer(card, correct);
+      feedback.textContent = correct ? 'That is the correct sentence. Read it aloud once more.' : `Not quite. The sentence is: “${section.answer.join(' ')}”`;
+      feedback.className = `quiz-feedback ${correct ? 'success' : 'error'}`;
+      check.disabled = true;
+    });
+    card.append(list, check, feedback);
+    return card;
+  };
+
+  const renderListening = (section) => {
+    const card = makeCard('lesson-content-card listening-card', section.instruction);
+    const playback = element('div', 'listening-playback');
+    const play = element('button', 'button button-primary', 'Play listening');
+    play.type = 'button';
+    const audioFeedback = element('p', 'audio-feedback');
+    audioFeedback.setAttribute('aria-live', 'polite');
+    play.addEventListener('click', () => speakText(section.audioText, audioFeedback));
+    const transcriptButton = element('button', 'text-button', 'Show transcript');
+    transcriptButton.type = 'button';
+    const transcript = element('div', 'sample-answer listening-transcript');
+    transcript.hidden = true;
+    transcript.append(element('p', '', section.audioText));
+    transcriptButton.setAttribute('aria-expanded', 'false');
+    transcriptButton.addEventListener('click', () => {
+      transcript.hidden = !transcript.hidden;
+      transcriptButton.textContent = transcript.hidden ? 'Show transcript' : 'Hide transcript';
+      transcriptButton.setAttribute('aria-expanded', String(!transcript.hidden));
+    });
+    playback.append(play, transcriptButton, audioFeedback, transcript);
+    card.append(playback);
+    const questions = element('div', 'listening-questions');
+    section.questions.forEach((item, index) => {
+      const questionCard = makeCard('listening-question', `Question ${index + 1}`, item.question);
+      const options = element('div', 'quiz-options');
+      const feedback = element('p', 'quiz-feedback');
+      feedback.setAttribute('aria-live', 'polite');
+      item.options.forEach((option, optionIndex) => {
+        const button = element('button', 'quiz-option', option.text);
+        button.type = 'button';
+        button.addEventListener('click', () => {
+          const correct = optionIndex === item.correctIndex;
+          recordQuizAnswer(questionCard, correct);
+          options.querySelectorAll('button').forEach((choice, choiceIndex) => {
+            choice.disabled = true;
+            if (choiceIndex === item.correctIndex) choice.classList.add('correct');
+            else if (choiceIndex === optionIndex) choice.classList.add('incorrect');
+          });
+          feedback.textContent = correct ? 'Correct. You heard that detail.' : `Listen again. ${item.hint}`;
+          feedback.className = `quiz-feedback ${correct ? 'success' : 'error'}`;
+        });
+        options.append(button);
+      });
+      questionCard.append(options, feedback);
+      questions.append(questionCard);
+    });
+    card.append(questions);
+    return card;
   };
 
   const renderSpeaking = (section) => {
@@ -214,8 +463,13 @@
     vocabulary: renderVocabulary,
     expressions: renderExpressions,
     tone: renderTone,
+    pronunciation: renderPronunciation,
+    grammar: renderGrammar,
     dialogue: renderDialogue,
     multipleChoice: renderMultipleChoice,
+    matching: renderMatching,
+    ordering: renderOrdering,
+    listening: renderListening,
     fillBlank: renderFillBlank,
     speaking: renderSpeaking,
     review: renderReview
@@ -235,10 +489,122 @@
     return section;
   };
 
+  const renderBreadcrumbs = (course) => {
+    const nav = element('nav', 'breadcrumbs');
+    nav.setAttribute('aria-label', 'Breadcrumb');
+    const crumbs = [
+      { label: 'Home', href: '../index.html' },
+      { label: 'English Practice Resources', href: '../index.html#lessons' },
+      { label: course.title, href: course.href },
+      { label: 'Lesson', current: true }
+    ];
+    crumbs.forEach((crumb, index) => {
+      if (index) nav.append(element('span', 'breadcrumb-separator', '›'));
+      if (crumb.current) {
+        const current = element('span', '', crumb.label);
+        current.setAttribute('aria-current', 'page');
+        nav.append(current);
+      } else {
+        const link = element('a', '', crumb.label);
+        link.href = crumb.href;
+        nav.append(link);
+      }
+    });
+    return nav;
+  };
+
+  const renderLessonProgress = (data) => {
+    const panel = element('div', 'lesson-progress');
+    const score = element('p', '', '');
+    score.id = 'lesson-score';
+    const savedScore = progress.scores[data.id];
+    score.textContent = savedScore
+      ? `Saved quiz score: ${savedScore.correct} / ${savedScore.total}`
+      : `Quiz score: 0 / ${quizState.total} answered`;
+    progressNotice = element('p', 'progress-notice');
+    progressNotice.setAttribute('role', 'status');
+    progressNotice.textContent = storageErrorMessage;
+    progressNotice.hidden = !storageErrorMessage;
+    const completed = element('p', 'completed-notice');
+    completed.textContent = progress.completed.includes(data.id) ? 'Lesson completed.' : '';
+    completed.hidden = !progress.completed.includes(data.id);
+    const completeButton = element('button', 'button button-primary complete-lesson');
+    completeButton.type = 'button';
+    completeButton.textContent = progress.completed.includes(data.id) ? 'Lesson completed' : 'Mark lesson complete';
+    completeButton.disabled = progress.completed.includes(data.id);
+    completeButton.addEventListener('click', () => {
+      if (!progress.completed.includes(data.id)) progress.completed.push(data.id);
+      saveProgress();
+      completeButton.textContent = 'Lesson completed';
+      completeButton.disabled = true;
+      completed.textContent = 'Lesson completed. Your progress is saved on this device.';
+      completed.hidden = false;
+    });
+    panel.append(score, progressNotice, completed, completeButton);
+    return panel;
+  };
+
+  const renderLessonNavigation = (navigation) => {
+    const section = element('nav', 'lesson-pagination');
+    section.setAttribute('aria-label', 'Previous and next lessons');
+    const previous = navigation && navigation.previous;
+    const next = navigation && navigation.next;
+    if (previous) {
+      const link = element('a', 'pagination-link previous-link');
+      link.href = previous.href;
+      link.append(element('span', 'pagination-label', 'Previous Lesson'), element('strong', '', previous.title));
+      section.append(link);
+    } else {
+      section.append(element('span', 'pagination-spacer'));
+    }
+    if (next && next.href) {
+      const link = element('a', 'pagination-link next-link');
+      link.href = next.href;
+      link.append(element('span', 'pagination-label', 'Next Lesson'), element('strong', '', next.title));
+      section.append(link);
+    } else {
+      const unavailable = element('div', 'pagination-link next-link next-unavailable');
+      unavailable.append(element('span', 'pagination-label', 'Next Lesson'), element('strong', '', next ? next.title : 'Coming soon'));
+      section.append(unavailable);
+    }
+    return section;
+  };
+
+  const appendCafeRoleplay = (data) => {
+    if (data.id !== 'english-conversation-beginner-01') return;
+    const template = document.getElementById('cafe-roleplay-template');
+    if (!template) {
+      console.error('The café role-play template is missing from the lesson page.');
+      lessonRoot.append(element('p', 'cafe-game-error', 'The speaking game could not be loaded. Please reload this lesson.'));
+      return;
+    }
+
+    lessonRoot.append(template.content.cloneNode(true));
+    const gameScript = document.createElement('script');
+    gameScript.src = '../assets/cafe-roleplay.js';
+    gameScript.onerror = () => {
+      console.error('Unable to load the café role-play script.');
+      const notice = lessonRoot.querySelector('[data-roleplay-error]');
+      if (notice) {
+        notice.textContent = 'The speaking game could not be loaded. Please reload this lesson.';
+        notice.hidden = false;
+      }
+    };
+    document.body.append(gameScript);
+  };
+
   const renderLesson = (data) => {
     if (!data || !data.title || !data.introduction || !Array.isArray(data.sections)) {
       throw new Error('Lesson data is missing its title, introduction, or sections.');
     }
+    if (data.course) readProgress();
+    const exerciseCount = data.sections.reduce((total, section) => {
+      if (section.type === 'multipleChoice' || section.type === 'fillBlank') return total + section.items.length;
+      if (section.type === 'listening') return total + section.questions.length;
+      if (section.type === 'matching' || section.type === 'ordering') return total + 1;
+      return total;
+    }, 0);
+    quizState = data.course ? { lessonId: data.id, correct: 0, answered: 0, total: exerciseCount } : null;
     const hero = element('section', 'hero');
     hero.setAttribute('aria-labelledby', 'lesson-title');
     const heroInner = element('div', 'hero-inner');
@@ -266,10 +632,42 @@
       nav.append(link);
       content.append(section);
     });
+    if (data.course) {
+      if (data.homework) {
+        const homework = element('aside', 'lesson-callout homework-card');
+        homework.append(element('h3', '', 'Homework'));
+        homework.append(element('p', '', data.homework.prompt));
+        if (data.homework.steps && data.homework.steps.length) {
+          const list = element('ul');
+          data.homework.steps.forEach((step) => list.append(element('li', '', step)));
+          homework.append(list);
+        }
+        content.append(homework);
+      }
+      const progressSection = element('section', 'section-block lesson-section');
+      progressSection.id = 'lesson-progress-section';
+      progressSection.append(element('p', 'kicker', 'LESSON PROGRESS'), element('h2', '', 'A quick review of your practice'));
+      progressSection.append(renderLessonProgress(data));
+      progressSection.append(renderLessonNavigation(data.navigation));
+      content.append(progressSection);
+    }
     layout.append(nav, content);
-    lessonRoot.replaceChildren(hero, layout);
+    if (data.course) {
+      const saved = progress.lastVisited;
+      const savedTopic = progress.lastVisitedTopic;
+      progress.lastVisited = data.id;
+      progress.lastVisitedTopic = topic;
+      progress.lastVisitedTitle = data.title;
+      if (saved !== data.id || savedTopic !== topic) saveProgress();
+      const breadcrumbs = renderBreadcrumbs(data.course);
+      lessonRoot.replaceChildren(breadcrumbs, hero, layout);
+      appendCafeRoleplay(data);
+    } else {
+      lessonRoot.replaceChildren(hero, layout);
+    }
     document.title = `${data.title} | TeeTalkEnglish`;
-    document.querySelector('meta[name="description"]').content = data.summary;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.content = data.summary;
   };
 
   if (!topic || !/^[a-z0-9-]+$/.test(topic)) {

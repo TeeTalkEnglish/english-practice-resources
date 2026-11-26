@@ -106,3 +106,44 @@ if (interview) {
   });
   renderQuestion();
 }
+
+const trackedLessons = document.querySelectorAll('[data-lesson-status]');
+const continuePanel = document.querySelector('[data-continue-learning]');
+if (trackedLessons.length || continuePanel) {
+    const progressMessage = document.querySelector('[data-continue-error], [data-progress-error]');
+    try {
+      const savedText = window.localStorage.getItem('teetalk-english-conversation-progress');
+      if (savedText) {
+        const saved = JSON.parse(savedText);
+        if (!saved || typeof saved !== 'object') throw new Error('Saved lesson progress has an unexpected format.');
+        trackedLessons.forEach((status) => {
+          if (Array.isArray(saved.completed) && saved.completed.includes(status.dataset.lessonStatus)) {
+            status.textContent = 'Completed';
+            status.classList.remove('available');
+            status.classList.add('completed');
+          }
+        });
+
+        if (continuePanel) {
+          let lastTopic = saved.lastVisitedTopic;
+          if (!lastTopic && saved.lastVisited === 'english-conversation-beginner-01') {
+            lastTopic = 'offer-guests-a-drink';
+          }
+          if (typeof lastTopic === 'string' && /^[a-z0-9-]+$/.test(lastTopic)) {
+            const link = continuePanel.querySelector('[data-continue-link]');
+            const title = continuePanel.querySelector('[data-continue-title]');
+            link.href = `lesson.html?topic=${encodeURIComponent(lastTopic)}`;
+            title.textContent = `Last lesson: ${saved.lastVisitedTitle || 'Continue your conversation practice.'}`;
+            continuePanel.hidden = false;
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Unable to load lesson progress:', error);
+      if (progressMessage) {
+        progressMessage.textContent = 'Saved progress could not be loaded in this browser.';
+        progressMessage.hidden = false;
+        if (continuePanel) continuePanel.hidden = false;
+      }
+    }
+}

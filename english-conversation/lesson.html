@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice a friendly English conversation for offering a guest a drink, with Vietnamese vocabulary, pronunciation, grammar, listening, and exercises.">
+  <title>English Conversation Lesson | TeeTalkEnglish</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/lesson-renderer.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="TeeTalkEnglish home"><span class="brand-mark">T</span><span>TeeTalk<span>English</span></span></a>
+      <a class="back-link" href="beginner/index.html">Beginner — CEFR Intro <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+  <main id="lesson">
+    <p class="lesson-loading" role="status">Loading lesson...</p>
+  </main>
+  <template id="cafe-roleplay-template">
+    <div class="cafe-game-page">
+      <section class="cafe-screen cafe-intro" id="intro-screen" aria-labelledby="cafe-title">
+        <div class="cafe-hero">
+          <div class="cafe-hero-copy">
+            <p class="cafe-eyebrow">SPEAKING GAME</p>
+            <h1 id="cafe-title">Ordering Drinks<br><em> at a Café</em></h1>
+            <p>Practise ordering drinks through a realistic customer-and-server conversation.</p>
+            <div class="cafe-session-note">Two people, one browser. Choose a scenario and pass the same device between roles. This local game does not sync to another device.</div>
+            <p class="cafe-game-error" id="storage-error" role="status" hidden></p>
+            <p class="cafe-game-error" data-roleplay-error role="status" hidden></p>
+          </div>
+          <div class="cafe-hero-art" aria-hidden="true">
+            <span class="cafe-art-sun"></span>
+            <span class="cafe-art-cup"></span>
+            <span class="cafe-art-steam">〰</span>
+            <span class="cafe-art-leaf"></span>
+          </div>
+        </div>
+
+        <div class="cafe-scenario-wrap">
+          <div class="cafe-section-heading">
+            <p class="cafe-eyebrow">CHOOSE A SCENARIO</p>
+            <h2>Choose your café moment</h2>
+            <p>Pick a scenario, then choose who starts as the customer or server.</p>
+          </div>
+          <div class="scenario-grid">
+            <article class="scenario-card">
+              <div class="scenario-art coffee-art" aria-hidden="true"><span>☕</span></div>
+              <div class="scenario-card-copy">
+                <span class="scenario-number">01</span>
+                <h3>Ordering a Coffee</h3>
+                <p>Order a coffee and a bottle of water.</p>
+                <button class="cafe-button cafe-button-primary" type="button" data-start-scenario="coffee">Start</button>
+              </div>
+            </article>
+            <article class="scenario-card">
+              <div class="scenario-art pair-art" aria-hidden="true"><span>☕　🧋</span></div>
+              <div class="scenario-card-copy">
+                <span class="scenario-number">02</span>
+                <h3>Ordering for Two People</h3>
+                <p>Place two drinks with different preferences.</p>
+                <button class="cafe-button cafe-button-primary" type="button" data-start-scenario="two-people">Start</button>
+              </div>
+            </article>
+            <article class="scenario-card">
+              <div class="scenario-art smoothie-art" aria-hidden="true"><span>🍓</span></div>
+              <div class="scenario-card-copy">
+                <span class="scenario-number">03</span>
+                <h3>A Special Drink Request</h3>
+                <p>Order a smoothie with a special extra.</p>
+                <button class="cafe-button cafe-button-primary" type="button" data-start-scenario="special">Start</button>
+              </div>
+            </article>
+          </div>
+          <div class="role-picker" id="role-picker" hidden aria-live="polite">
+            <div>
+              <p class="cafe-eyebrow">SAME SCENARIO · SHARED DEVICE</p>
+              <h2 id="selected-scenario-title">Choose your role</h2>
+              <p>The customer and server will use this selected scenario together.</p>
+            </div>
+            <div class="role-picker-actions">
+              <button class="cafe-button cafe-button-primary" type="button" data-choose-role="student">I'm the Student — Customer</button>
+              <button class="cafe-button cafe-button-secondary" type="button" data-choose-role="teacher">I'm the Teacher — Server</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cafe-screen role-screen student-screen" id="student-screen" hidden aria-labelledby="student-title">
+        <div class="role-screen-heading">
+          <p class="cafe-eyebrow">STUDENT PAGE · CUSTOMER</p>
+          <h1 id="student-title">Welcome to the café.</h1>
+          <p>Speak naturally. You can use the hints or ask for what you want in your own words.</p>
+        </div>
+        <div class="student-layout">
+          <div class="student-scene">
+            <div class="student-scene-top"><span class="scene-window"></span><span class="scene-plant">✳</span></div>
+            <div class="student-table"><span class="student-drink" aria-hidden="true">☕</span><span class="student-napkin" aria-hidden="true"></span></div>
+            <p class="scene-caption">A seat by the window</p>
+          </div>
+          <div class="student-brief">
+            <article class="mission-card" id="mission-card">
+              <div class="mission-topline"><span>SECRET CUSTOMER MISSION</span><span class="mission-lock" aria-hidden="true">●</span></div>
+              <h2 id="mission-scenario-title"></h2>
+              <ul id="mission-items"></ul>
+              <p class="mission-budget">Your budget <strong id="mission-budget"></strong></p>
+              <p class="mission-reminder">Keep this request private. Tell the server what you need, one detail at a time.</p>
+            </article>
+            <article class="phrase-card">
+              <p class="cafe-eyebrow">OPTIONAL SPEAKING HINTS</p>
+              <h2>Useful phrases</h2>
+              <ul class="phrase-list">
+                <li>“I'd like...”</li><li>“Can I have...?”</li><li>“Could I get...?”</li>
+                <li>“Large, please.”</li><li>“No sugar, please.”</li>
+                <li>“Anything else?”</li><li>“How much is it?”</li>
+              </ul>
+              <p>You do not need to follow a script. Make the order your own.</p>
+            </article>
+          </div>
+        </div>
+        <div class="game-actions">
+          <button class="cafe-button cafe-button-primary cafe-button-large" id="start-conversation" type="button">Start Conversation <span aria-hidden="true">→</span></button>
+          <button class="cafe-button cafe-button-quiet" type="button" data-restart>Restart this game</button>
+          <button class="cafe-button cafe-button-quiet" type="button" data-change-scenario>Choose another scenario</button>
+        </div>
+      </section>
+
+      <section class="cafe-screen role-screen teacher-screen" id="teacher-screen" hidden aria-labelledby="teacher-title">
+        <div class="role-screen-heading teacher-heading">
+          <div>
+            <p class="cafe-eyebrow">TEACHER PAGE · SERVER · POS</p>
+            <h1 id="teacher-title">What can I get for you?</h1>
+            <p>Listen to your customer and build the ticket together. Their mission stays private until you check the order.</p>
+          </div>
+          <div class="table-number">TABLE <strong>04</strong></div>
+        </div>
+        <div class="server-prompts">
+          <p class="cafe-eyebrow">SERVER PROMPTS</p>
+          <div class="prompt-chips">
+            <span>Hello! What can I get for you?</span><span>What size would you like?</span>
+            <span>Would you like sugar?</span><span>Would you like anything extra?</span>
+            <span>Anything else?</span><span>That will be $___.</span>
+          </div>
+        </div>
+        <div class="pos-layout">
+          <section class="pos-menu" aria-labelledby="menu-title">
+            <div class="pos-heading">
+              <div><p class="cafe-eyebrow">FRESHLY MADE</p><h2 id="menu-title">Café menu</h2></div>
+              <span class="open-label"><i></i> OPEN</span>
+            </div>
+            <div class="menu-categories" role="group" aria-label="Drink categories">
+              <button class="menu-category active" type="button" data-category="Coffee">Coffee</button>
+              <button class="menu-category" type="button" data-category="Tea">Tea</button>
+              <button class="menu-category" type="button" data-category="Other Drinks">Other Drinks</button>
+            </div>
+            <div class="menu-items" id="menu-items" aria-live="polite"></div>
+          </section>
+          <aside class="pos-ticket" aria-labelledby="ticket-title">
+            <div class="ticket-heading">
+              <div><p class="cafe-eyebrow">CURRENT ORDER</p><h2 id="ticket-title">Table 04</h2></div>
+              <span class="ticket-count" id="ticket-count">0 items</span>
+            </div>
+            <div class="ticket-items" id="ticket-items"><p class="empty-ticket">Your order will appear here. Tap a drink to add it.</p></div>
+            <div class="ticket-total"><span>Total</span><strong id="ticket-total">$0.00</strong></div>
+            <p class="budget-check" id="budget-check">Ask the customer about their budget.</p>
+            <button class="cafe-button cafe-button-primary cafe-button-large check-order" id="check-order" type="button">Check Order</button>
+            <div class="order-feedback" id="order-feedback" role="status" aria-live="polite" hidden></div>
+          </aside>
+        </div>
+        <div class="game-actions teacher-actions">
+          <button class="cafe-button cafe-button-secondary" type="button" data-switch-role="student">Switch to Customer Page</button>
+          <button class="cafe-button cafe-button-quiet" type="button" data-restart>Restart this game</button>
+          <button class="cafe-button cafe-button-quiet" type="button" data-change-scenario>Choose another scenario</button>
+        </div>
+      </section>
+    </div>
+  </template>
+  <footer class="site-footer">
+    <div><span class="brand-mark">T</span> TeeTalkEnglish</div>
+    <p>Practical English practice for real communication.</p>
+    <a href="#lesson-title">Back to top ↑</a>
+  </footer>
+</body>
+</html>

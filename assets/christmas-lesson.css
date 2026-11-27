@@ -1,0 +1,172 @@
+.christmas-layout { grid-template-columns: 190px minmax(0, 850px); gap: 65px; }
+.christmas-content .section-block { padding: 68px 0; }
+.lesson-topic { color: #a7c9c0; font-size: 13px; position: relative; z-index: 1; margin: 20px 0 0; }
+.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #173b3b; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lesson-note { color: var(--ink-soft); font-size: 13px; }
+.vocabulary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.vocabulary-card { min-width: 0; display: flex; flex-direction: column; padding: 18px; background: var(--white); border: 1px solid var(--line); }
+.vocabulary-art { display: grid; place-items: center; min-height: 78px; margin: -2px -2px 14px; background: var(--paper-deep); font-size: 38px; }
+.vocabulary-card h3 { margin: 0 0 8px; color: var(--teal-dark); font-size: 17px; }
+.vocabulary-example { flex: 1; margin: 0 0 14px; color: var(--ink-soft); font: 15px/1.45 var(--serif); }
+.vocabulary-meaning { margin: 0 0 12px; color: var(--teal-dark); font-size: 13px; font-weight: 800; }
+.vocabulary-card .button { width: 100%; margin-top: 7px; padding: 10px 12px; font-size: 11px; }
+.vocabulary-card .button:focus-visible, .mode-button:focus-visible, .starter-toggle:focus-visible, .expression-toggle:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.aussie-english { margin-top: 42px; padding: 26px; background: var(--paper-deep); }
+.aussie-english h3 { font: 26px/1.2 var(--serif); margin-bottom: 20px; }
+.aussie-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.aussie-vocabulary-card { min-width: 0; padding: 18px; background: var(--white); border: 1px solid var(--line); }
+.aussie-equivalent { margin: -2px 0 9px; color: var(--teal-dark); font-size: 12px; font-weight: 800; }
+.quiz-card, .fill-card, .recording-card { padding: 25px; background: var(--white); border: 1px solid var(--line); }
+.quiz-question { margin: 0 0 23px; padding: 0 0 20px; border: 0; border-bottom: 1px solid var(--line); }
+.quiz-question legend { width: 100%; margin-bottom: 12px; font-weight: 800; }
+.quiz-choices { display: grid; gap: 8px; }
+.quiz-choice { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; background: var(--paper); border: 1px solid var(--line); cursor: pointer; }
+.quiz-choice input { margin-top: 5px; accent-color: var(--teal); }
+.quiz-choice.is-correct { border-color: var(--teal); background: #e0f3e7; }
+.quiz-choice.is-incorrect { border-color: var(--coral); background: #fbe6df; }
+.quiz-explanation { margin: 9px 0 0; padding-left: 12px; border-left: 3px solid var(--yellow); color: var(--ink-soft); font-size: 13px; }
+.exercise-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+.exercise-reset { color: var(--teal-dark); background: var(--paper-deep); }
+.exercise-result { min-height: 22px; margin: 12px 0 0; color: var(--teal-dark); font-weight: 800; }
+.exercise-result.error { color: #9f3f37; }
+.word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.word-bank span { padding: 7px 11px; border: 1px solid var(--line); background: var(--paper-deep); color: var(--teal-dark); font-size: 12px; font-weight: 800; }
+.fill-sentence { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(140px, .7fr); gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.fill-sentence > span:first-child { color: var(--coral); font-weight: 800; }
+.fill-sentence label { color: var(--ink); font-size: 14px; }
+.fill-input { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; }
+.fill-input.correct { border-color: var(--teal); background: #e0f3e7; }
+.fill-input.incorrect { border-color: var(--coral); background: #fbe6df; }
+.fill-correction { grid-column: 2 / -1; margin: -3px 0 0; color: #9f3f37; font-size: 12px; }
+.speaking-group + .speaking-group { margin-top: 38px; }
+.speaking-group > h3, .useful-expressions > h3 { color: var(--teal-dark); font: 25px/1.2 var(--serif); }
+.speaking-prompt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.speaking-prompt > p { margin: 0; font: 17px/1.4 var(--serif); }
+.starter-toggle { padding: 9px 12px; font-size: 11px; }
+.starter-panel { grid-column: 1 / -1; padding: 14px 16px; background: var(--paper-deep); color: var(--ink-soft); font-size: 13px; }
+.starter-panel p { margin: 0 0 6px; }
+.starter-panel p:last-child { margin-bottom: 0; }
+.roleplay-modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 17px; }
+.mode-button { border: 1px solid var(--teal); padding: 10px 15px; background: transparent; color: var(--teal-dark); font-weight: 800; cursor: pointer; }
+.mode-button.active { background: var(--teal-dark); color: var(--white); }
+.roleplay-practice { padding: 0; border: 0; background: transparent; }
+.roleplay-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); align-items: start; gap: 16px; }
+.roleplay-role-card, .roleplay-conversation, .roleplay-followup { min-width: 0; padding: 23px; background: var(--white); border: 1px solid var(--line); }
+.roleplay-role-card { border-top: 4px solid var(--teal-bright); }
+.roleplay-role-card > h3 { margin: 0 0 20px; color: var(--teal-dark); font: 27px/1.2 var(--serif); }
+.roleplay-role-card h4 { margin: 22px 0 8px; color: var(--teal-dark); font-size: 14px; }
+.roleplay-role-card > h4:first-of-type { margin-top: 0; }
+.roleplay-list { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 13px; }
+.roleplay-list li + li { margin-top: 7px; }
+.roleplay-role-card > p:not(.kicker) { color: var(--ink-soft); font-size: 13px; }
+.roleplay-event-details { display: grid; gap: 8px; margin: 0; }
+.roleplay-event-details > div { display: grid; grid-template-columns: minmax(95px, .7fr) minmax(0, 1.3fr); gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 12px; }
+.roleplay-event-details dt { color: var(--teal-dark); font-weight: 800; }
+.roleplay-event-details dd { margin: 0; color: var(--ink-soft); }
+.roleplay-help-note { display: block; color: var(--ink-soft); font-size: 10px; font-weight: 400; }
+.roleplay-expressions { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.roleplay-expressions li { min-width: 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.roleplay-expressions q { display: block; color: var(--ink); font: 15px/1.45 var(--serif); }
+.translation-help { margin-top: 6px; border: 0; padding: 0; background: transparent; color: var(--teal-dark); font-size: 11px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.translation-help:focus-visible, .role-switch-button:focus-visible, [data-roleplay-submit]:focus-visible, [data-roleplay-spoken]:focus-visible, [data-followup-next]:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.roleplay-translation { margin: 7px 0 0; padding: 8px 10px; background: var(--paper-deep); color: var(--teal-dark); font-size: 12px; }
+.roleplay-activity { display: grid; gap: 14px; }
+.roleplay-conversation { border-top: 4px solid var(--coral); }
+.roleplay-conversation > h4, .roleplay-followup > h4 { margin: 0 0 8px; color: var(--teal-dark); font: 23px/1.2 var(--serif); }
+.roleplay-prompt, .roleplay-followup > p:not(.kicker) { color: var(--ink-soft); font-size: 13px; }
+.roleplay-chat { display: grid; gap: 9px; max-height: 260px; overflow-y: auto; margin: 16px 0; }
+.roleplay-chat-message { padding: 12px 14px; }
+.roleplay-chat-message strong { display: block; margin-bottom: 5px; color: var(--teal-dark); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.roleplay-chat-message p { margin: 0; font: 15px/1.5 var(--serif); }
+.roleplay-message--other { background: var(--paper-deep); border-left: 3px solid var(--yellow); }
+.roleplay-message--student { background: #e6f4f1; border-left: 3px solid var(--teal-bright); }
+.roleplay-opening-cue { padding: 13px 15px; background: var(--paper-deep); border-left: 3px solid var(--yellow); color: var(--ink-soft); font-size: 13px; }
+.roleplay-conversation label { display: block; margin-top: 16px; font-size: 13px; font-weight: 800; }
+.roleplay-conversation textarea { width: 100%; min-height: 90px; margin-top: 7px; padding: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; resize: vertical; }
+.roleplay-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.roleplay-actions .button { padding: 10px 12px; font-size: 11px; }
+.roleplay-status { min-height: 20px; margin: 10px 0 0; color: var(--teal-dark); font-size: 12px; }
+.roleplay-followup { border-left: 4px solid var(--yellow); }
+.roleplay-followup[hidden] { display: none; }
+.followup-question { margin: 13px 0; padding: 14px; background: var(--paper-deep); color: var(--ink); font: 17px/1.45 var(--serif); }
+.role-switch-button { justify-self: start; border: 0; padding: 7px 0; background: transparent; color: var(--teal-dark); font-size: 12px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.useful-expressions { margin-top: 34px; }
+.expression-list { border-top: 1px solid var(--line); }
+.expression-toggle { display: block; width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--teal-dark); font-weight: 800; text-align: left; cursor: pointer; }
+.expression-list p { margin: 0; padding: 0 0 14px; color: var(--ink-soft); font-size: 13px; }
+.shadowing-list { display: grid; gap: 10px; }
+.shadowing-item { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px; background: var(--white); border: 1px solid var(--line); }
+.shadowing-number { color: var(--coral); font-weight: 800; }
+.shadowing-item p { margin: 0; font: 16px/1.45 var(--serif); }
+.shadowing-item .button { padding: 9px 12px; font-size: 11px; }
+.recording-card { margin-top: 28px; }
+.recording-card h3 { color: var(--teal-dark); }
+.recording-card > p:not(.exercise-result) { color: var(--ink-soft); font-size: 13px; }
+.recording-card audio { display: block; width: 100%; margin-top: 16px; }
+.final-speaking { background: var(--paper-deep); padding: 34px !important; border: 0 !important; }
+.final-prompt { padding: 20px; background: var(--white); }
+.final-prompt h3 { margin: 24px 0 10px; color: var(--teal-dark); }
+.final-prompt ol { margin-bottom: 0; padding-left: 22px; }
+.final-prompt li + li { margin-top: 8px; }
+.final-speaking > .button { margin-top: 20px; }
+.conversation-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.conversation-control-group { display: flex; flex-wrap: wrap; gap: 7px; }
+.conversation-control { border: 1px solid var(--line); padding: 8px 12px; background: var(--white); color: var(--teal-dark); font-size: 12px; font-weight: 800; cursor: pointer; }
+.conversation-control.active { border-color: var(--teal-dark); background: var(--teal-dark); color: var(--white); }
+.conversation-control:focus-visible, .dialogue-audio:focus-visible, .dialogue-vocab:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.conversation-instruction { margin: 0 0 18px; color: var(--ink-soft); font-size: 13px; }
+.conversation-lines { display: grid; gap: 11px; }
+.conversation-lines[hidden], .dialogue-turn[hidden] { display: none; }
+.dialogue-turn { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); background: var(--white); transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+.dialogue-turn--emma { border-left: 4px solid var(--teal-bright); }
+.dialogue-turn--jack { margin-left: 6%; border-left: 4px solid var(--coral); background: #fff9f4; }
+.dialogue-speaker { color: var(--teal-dark); font-size: 12px; font-weight: 800; }
+.dialogue-turn--jack .dialogue-speaker { color: #a64e3c; }
+.dialogue-text { margin: 0; font: 16px/1.5 var(--serif); }
+.dialogue-audio { border: 1px solid var(--teal); padding: 8px 10px; background: transparent; color: var(--teal-dark); font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.dialogue-audio:hover { background: var(--paper-deep); }
+.dialogue-turn.is-speaking { border-color: var(--coral); background: #fff2df; box-shadow: 0 0 0 2px rgba(239, 118, 93, .2); }
+.dialogue-vocab { padding: 0; border: 0; border-bottom: 2px dotted var(--teal); background: transparent; color: var(--teal-dark); font: inherit; font-weight: 800; cursor: pointer; text-underline-offset: 3px; }
+.dialogue-vocab:hover, .dialogue-vocab:focus-visible { color: #a64e3c; border-bottom-color: var(--coral); }
+.conversation-glossary { margin-top: 16px; padding: 16px 18px; border-left: 4px solid var(--yellow); background: var(--paper-deep); }
+.conversation-glossary strong { color: var(--teal-dark); }
+.conversation-glossary p { margin: 5px 0 0; color: var(--ink-soft); font-size: 13px; }
+.conversation-practice-subsection { margin-top: 48px; padding: 25px; background: var(--paper-deep); }
+.conversation-practice-subsection h3 { margin: 0 0 12px; color: var(--teal-dark); font: 28px/1.2 var(--serif); }
+.conversation-practice-subsection > p:not(.kicker) { color: var(--ink-soft); }
+.conversation-practice-subsection ol, .conversation-practice-subsection ul { margin-bottom: 0; padding-left: 22px; }
+.conversation-practice-subsection li + li { margin-top: 7px; }
+.personalisation-challenge { background: var(--white); border: 1px solid var(--line); }
+.conversation-starters { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.conversation-starters summary { color: var(--teal-dark); font-size: 13px; font-weight: 800; cursor: pointer; }
+.conversation-starters ul { margin-top: 12px; color: var(--ink-soft); }
+@media(max-width: 850px) {
+  .christmas-layout { grid-template-columns: 1fr; gap: 30px; }
+  .christmas-layout .lesson-nav { position: static; display: flex; flex-wrap: wrap; gap: 8px 18px; border-bottom: 1px solid var(--line); padding-bottom: 22px; }
+  .christmas-layout .lesson-nav .nav-label { width: 100%; margin: 0; }
+}
+@media(max-width: 600px) {
+  .christmas-content .section-block { padding: 52px 0; }
+  .vocabulary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vocabulary-card { padding: 13px; }
+  .aussie-english, .quiz-card, .fill-card, .recording-card { padding: 18px; }
+  .fill-sentence { grid-template-columns: 24px minmax(0, 1fr); gap: 7px 10px; }
+  .fill-sentence .fill-input, .fill-correction { grid-column: 2; }
+  .speaking-prompt { grid-template-columns: 1fr; }
+  .roleplay-layout { grid-template-columns: 1fr; }
+  .roleplay-role-card, .roleplay-conversation, .roleplay-followup { padding: 19px; }
+  .starter-toggle { justify-self: start; }
+  .dialogue-turn { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
+  .dialogue-turn--jack { margin-left: 0; }
+  .dialogue-speaker { grid-column: 1; }
+  .dialogue-text { grid-column: 1 / -1; }
+  .dialogue-audio { grid-column: 2; grid-row: 1; }
+  .shadowing-item { grid-template-columns: 25px minmax(0, 1fr); }
+  .shadowing-item .button { grid-column: 2; justify-self: start; }
+  .final-speaking { padding: 24px 18px !important; }
+}
+@media(max-width: 390px) {
+  .vocabulary-grid, .aussie-grid { grid-template-columns: 1fr; }
+  .quiz-card, .fill-card { padding: 14px; }
+}

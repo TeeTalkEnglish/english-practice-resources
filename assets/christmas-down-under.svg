@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Christmas Down Under</title>
+  <desc id="desc">A sunny Australian beach with a festive outdoor barbecue, summer sea, and decorated tree.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#83d8df"/><stop offset="1" stop-color="#d8f1e7"/></linearGradient>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#24b7bd"/><stop offset="1" stop-color="#167a85"/></linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#sky)"/>
+  <circle cx="950" cy="142" r="72" fill="#f4cc70"/>
+  <path d="M0 354c130-55 238-55 350 0s220 54 342 0 248-48 508 12v220H0z" fill="url(#sea)"/>
+  <path d="M0 395c144-40 239-32 363 8s216 35 338-3 276-45 499-2" fill="none" stroke="#dcf7ee" stroke-width="12" opacity=".8"/>
+  <path d="M0 548c204-56 386-25 571 21s399 48 629-15v146H0z" fill="#f5d69c"/>
+  <path d="M0 602c165-39 329-14 471 16" fill="none" stroke="#e9bd7a" stroke-width="7" opacity=".65"/>
+  <path d="M1010 351c-11-106 18-169 91-231" fill="none" stroke="#76563d" stroke-width="22" stroke-linecap="round"/>
+  <path d="M1094 136c-42-66-112-76-147-27 53 6 80 38 86 73-43-42-91-37-111 2 62 3 107 36 118 79 15-54 52-87 110-88-8-44-44-61-88-39 19-33 32-64 32-98z" fill="#268c78"/>
+  <g fill="#ef765d"><circle cx="1027" cy="159" r="8"/><circle cx="1080" cy="199" r="8"/><circle cx="1042" cy="245" r="8"/></g>
+  <g transform="translate(170 436)">
+    <path d="M0 59h208l-21 94H22z" fill="#254e4b"/>
+    <path d="M17 51h176l-12 24H30z" fill="#ef765d"/>
+    <path d="M38 150v49m131-49v49" stroke="#254e4b" stroke-width="13" stroke-linecap="round"/>
+    <path d="M42 49c5-32 25-32 31 0m3 0c5-43 26-43 32 0m2 0c5-30 25-30 31 0m4 0c5-40 25-40 31 0" fill="none" stroke="#f4cc70" stroke-width="8" stroke-linecap="round"/>
+    <path d="M55 92h105" stroke="#f4cc70" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(467 477)">
+    <path d="M0 76c21-73 47-105 70-105s49 32 70 105" fill="#fffdf8" opacity=".92"/>
+    <path d="M69-24v100" stroke="#ef765d" stroke-width="9"/>
+    <path d="M23 32h94" stroke="#24b7bd" stroke-width="8"/>
+  </g>
+  <path d="M868 493c53-47 117-47 170 0" fill="none" stroke="#ef765d" stroke-width="11" stroke-linecap="round"/>
+  <g fill="#f4cc70"><circle cx="887" cy="482" r="9"/><circle cx="923" cy="461" r="9"/><circle cx="960" cy="461" r="9"/><circle cx="997" cy="482" r="9"/></g>
+</svg>

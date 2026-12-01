@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Moment — Interactive English Roleplay</title>
+
+  <!-- Inline SVG Data-URI Favicon: Warm cream coffee cup on #153E42 rounded square -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23153E42'/%3E%3Cpath d='M23 18c-1.5 2.5-1.5 4.5 0 7M32 16c-1.5 2.5-1.5 4.5 0 7M41 18c-1.5 2.5-1.5 4.5 0 7' stroke='%239AD8DD' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M16 28h28v11a10 10 0 0 1-10 10H26a10 10 0 0 1-10-10V28z' fill='%23F7F5EE'/%3E%3Cpath d='M44 30h3.5a5.5 5.5 0 0 1 0 11H44' stroke='%23F7F5EE' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3Crect x='14' y='51' width='32' height='3.5' rx='1.75' fill='%23DCE6E5'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Fraunces for warm editorial headings, Plus Jakarta Sans for UI & Vietnamese clarity -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & EXPLICIT HIGH-CONTRAST SAFEGUARDS
+       Every surface, control, pill, and card sets explicit background & text
+       colors so sandboxed iframe previews never render dark or inverted boxes.
+       ========================================================================= */
+    :root {
+      --bg-page: #F7F5EE;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #EBF6F5;
+      --text-primary: #143A3E;
+      --text-muted: #4A6669;
+      --accent: #139AA6;
+      --accent-dark: #0E7A84;
+      --border: #DCE6E5;
+      --radius-card: 20px;
+      --radius-panel: 24px;
+      --radius-pill: 999px;
+      --shadow-card: 0 4px 18px -4px rgba(20, 58, 62, 0.06), 0 1px 3px rgba(20, 58, 62, 0.04);
+      --shadow-float: 0 12px 30px -8px rgba(20, 58, 62, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-serif-display {
+      font-family: 'Fraunces', Georgia, serif;
+      color: var(--text-primary);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      color: var(--text-primary);
+    }
+
+    button {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+    }
+
+    button:hover {
+      background-color: var(--bg-tint);
+      border-color: var(--accent);
+    }
+
+    button:active {
+      transform: scale(0.985);
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 3px solid rgba(19, 154, 166, 0.45);
+      outline-offset: 2px;
+    }
+
+    select {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      width: 100%;
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       2. PAGE LAYOUT & HEADER
+       ========================================================================= */
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    .back-to-roleplays {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      margin-bottom: 16px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background-color: #24B7BD;
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+    }
+
+    .back-to-roleplays:hover {
+      background-color: #1A9DA3;
+      box-shadow: 0 4px 12px rgba(20, 58, 62, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .back-to-roleplays:focus-visible {
+      outline: 3px solid rgba(19, 154, 166, 0.45);
+      outline-offset: 3px;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        padding: 32px 28px 72px;
+      }
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-page);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--bg-page);
+      border: none;
+      padding: 4px 6px 4px 0;
+      text-align: left;
+    }
+
+    .brand-mark:hover {
+      background-color: var(--bg-page);
+      border-color: transparent;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background-color: #153E42;
+      color: #F7F5EE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+      display: block;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .controls-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 6px 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-page);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      border: 1px solid var(--border);
+    }
+
+    .speed-btn {
+      border: none;
+      background-color: transparent;
+      color: var(--text-muted);
+      border-radius: var(--radius-pill);
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .speed-btn.is-active {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(20, 58, 62, 0.12);
+    }
+
+    .voice-select {
+      width: auto;
+      max-width: 155px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .vn-global-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .vn-global-btn.is-on {
+      background-color: var(--bg-tint);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    /* =========================================================================
+       3. STEP 1: SCENARIO SELECTION
+       ========================================================================= */
+    .step-hero {
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .step-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background-color: var(--bg-tint);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .step-heading {
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .step-lead {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .scenario-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .scenario-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .scenario-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .scenario-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-float);
+      border-color: var(--accent);
+    }
+
+    .scenario-art {
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      padding: 12px;
+    }
+
+    .scenario-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      background-color: var(--bg-surface);
+    }
+
+    .scenario-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .scenario-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .scenario-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .scenario-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .budget-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent-dark);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-tint);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       4. STEP 2: CHOOSE YOUR ROLE
+       ========================================================================= */
+    .role-stage {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .selected-scenario-banner {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .role-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 680px) {
+      .role-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .role-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .role-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-float);
+    }
+
+    .role-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background-color: var(--bg-tint);
+      border: 1px solid var(--border);
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .role-card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .role-card-copy {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       5. STEP 3: ROLE-FILTERED PRACTICE WORKSPACE
+       ========================================================================= */
+    .workspace-topbar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .workspace-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .surface-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-tint);
+      color: var(--accent-dark);
+      border: 1px solid var(--border);
+    }
+
+    /* Non-intrusive VN pill button on items */
+    .vn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background-color: var(--bg-page);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .vn-pill:hover {
+      background-color: var(--bg-tint);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    .vn-pill.is-active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent-dark);
+    }
+
+    .vn-translation-line {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background-color: transparent;
+    }
+
+    /* Customer Mission & Phrase Cards */
+    .mission-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .speakable-box {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 15px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .speakable-box:hover {
+      background-color: var(--bg-tint);
+      border-color: var(--accent);
+    }
+
+    .speakable-box.is-speaking {
+      background-color: var(--bg-tint);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(19, 154, 166, 0.22);
+    }
+
+    .speakable-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .speakable-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .speakable-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .listen-hint {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stage-block {
+      margin-bottom: 18px;
+    }
+
+    .stage-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .stage-heading {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .phrase-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* Optional Collapsed Menu Reference Drawer (Customer View) */
+    .ref-drawer {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ref-drawer-btn {
+      width: 100%;
+      border: none;
+      border-radius: 0;
+      background-color: var(--bg-tint);
+      color: var(--text-primary);
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .ref-drawer-btn:hover {
+      background-color: #DFF0EE;
+      border-color: transparent;
+    }
+
+    .ref-drawer-body {
+      padding: 16px 20px 20px;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .ref-drawer-body {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .ref-item-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 13px;
+    }
+
+    /* =========================================================================
+       6. SERVER VIEW: PROMPTS, MENU & TABLE 04 POS
+       ========================================================================= */
+    .server-prompts-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .server-prompt-chip {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 9px 13px;
+      cursor: pointer;
+      max-width: 100%;
+    }
+
+    .server-prompt-chip:hover {
+      background-color: var(--bg-tint);
+      border-color: var(--accent);
+    }
+
+    .server-prompt-chip.is-speaking {
+      background-color: var(--bg-tint);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(19, 154, 166, 0.22);
+    }
+
+    .server-main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .server-main-grid {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-pill {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      background-color: var(--bg-page);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .tab-pill.is-active {
+      background-color: var(--bg-tint);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    .menu-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .menu-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .menu-item-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .menu-item-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .menu-item-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .menu-item-price {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .menu-item-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .icon-speak-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--bg-surface);
+      color: var(--accent-dark);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Table 04 POS Register */
+    .pos-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-panel);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pos-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .pos-empty {
+      text-align: center;
+      padding: 28px 14px;
+      background-color: var(--bg-page);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .pos-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pos-line-item {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .pos-line-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .remove-link-btn {
+      border: none;
+      background-color: #FDF2F2;
+      color: #A62626;
+      border: 1px solid #F3CACA;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .remove-link-btn:hover {
+      background-color: #FBE2E2;
+      border-color: #E39B9B;
+      color: #841919;
+    }
+
+    .custom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .extra-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .pos-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background-color: var(--bg-tint);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .pos-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .check-order-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent-dark);
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .check-order-btn:hover {
+      background-color: var(--accent-dark);
+      color: #FFFFFF;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      border-radius: 16px;
+      padding: 15px 16px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .feedback-box.is-success {
+      background-color: #E8F6EE;
+      border-color: #8FD1AC;
+      color: #124B2D;
+    }
+
+    .feedback-box.is-hint {
+      background-color: #FFF7E5;
+      border-color: #ECC97A;
+      color: #5C4109;
+    }
+
+    .feedback-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #153E42;
+      color: #FFFFFF;
+      border: 1px solid #2A6268;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-float);
+      z-index: 999;
+      max-width: 92vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <a class="back-to-roleplays" href="/english-practice-resources/english-conversation/roleplays/index.html">
+      <span aria-hidden="true">←</span> Back to Roleplays
+    </a>
+
+    <!-- Top Header: Brand + Speech Speed/Voice + VN Toggle -->
+    <header class="top-header">
+      <button type="button" class="brand-mark" onclick="goToStep(1)" title="Return to Scenario Selection">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+            <path d="M23 18c-1.5 2.5-1.5 4.5 0 7M32 16c-1.5 2.5-1.5 4.5 0 7M41 18c-1.5 2.5-1.5 4.5 0 7" stroke="#9AD8DD" stroke-width="3" stroke-linecap="round"/>
+            <path d="M16 28h28v11a10 10 0 0 1-10 10H26a10 10 0 0 1-10-10V28z" fill="#F7F5EE"/>
+            <path d="M44 30h3.5a5.5 5.5 0 0 1 0 11H44" stroke="#F7F5EE" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">Café Moment</span>
+          <span class="brand-subtitle">English Immersion · Tiếng Việt</span>
+        </span>
+      </button>
+
+      <div class="controls-cluster" role="region" aria-label="Speech and Translation Controls">
+        <div class="speed-group" role="group" aria-label="Speech Speed">
+          <button type="button" id="speedNormalBtn" class="speed-btn is-active" onclick="setSpeechRate(1.0)">1.0x</button>
+          <button type="button" id="speedSlowBtn" class="speed-btn" onclick="setSpeechRate(0.75)">0.75x Clear</button>
+        </div>
+
+        <select id="voiceSelect" class="voice-select" aria-label="Select English Voice" onchange="setSelectedVoice(this.value)">
+          <option value="">Default English Voice</option>
+        </select>
+
+        <button type="button" id="globalVnBtn" class="vn-global-btn" aria-pressed="false" onclick="toggleAllVietnamese()">
+          <span>VN</span>
+          <span id="globalVnStatus">Off</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         STEP 1: SELECT A SCENARIO (4 Cards)
+         ===================================================================== -->
+    <section id="step1View" aria-labelledby="step1Heading">
+      <div class="step-hero">
+        <span class="step-kicker">Step 1 of 3 · Scenario</span>
+        <h1 id="step1Heading" class="step-heading">Choose your café moment</h1>
+        <p class="step-lead">Pick a scenario to practice real café English. Next, you will choose whether to act as the Customer or the Server.</p>
+      </div>
+
+      <div id="scenarioGrid" class="scenario-grid"></div>
+    </section>
+
+    <!-- =====================================================================
+         STEP 2: CHOOSE YOUR ROLE
+         ===================================================================== -->
+    <section id="step2View" class="hidden" aria-labelledby="step2Heading">
+      <div class="role-stage">
+        <div class="step-hero">
+          <span class="step-kicker">Step 2 of 3 · Role</span>
+          <h1 id="step2Heading" class="step-heading">Choose your role</h1>
+          <p class="step-lead">Select how you want to participate in this scenario.</p>
+        </div>
+
+        <div class="selected-scenario-banner">
+          <div>
+            <div id="step2ScenarioMeta" class="scenario-num">SCENARIO 01</div>
+            <h2 id="step2ScenarioTitle" class="scenario-title" style="font-size: 1.35rem; margin-bottom: 4px;">Ordering a Coffee</h2>
+            <p id="step2ScenarioDesc" class="scenario-desc" style="margin-bottom: 0;"></p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span id="step2BudgetBadge" class="budget-chip">Budget: $8.50</span>
+            <button type="button" class="btn-secondary" onclick="goToStep(1)">Change Scenario</button>
+          </div>
+        </div>
+
+        <div class="role-cards-grid">
+          <div class="role-card">
+            <div>
+              <div class="role-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </div>
+              <h3 class="role-card-title">Act as the Customer</h3>
+              <p class="role-card-copy">Follow your order goals, tap phrases to hear English pronunciation, and ask for customizations within your budget.</p>
+            </div>
+            <button type="button" class="btn-primary" onclick="startRoleplay('customer')">
+              Start as Customer
+            </button>
+          </div>
+
+          <div class="role-card">
+            <div>
+              <div class="role-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                  <line x1="6" y1="1" x2="6" y2="4" />
+                  <line x1="10" y1="1" x2="10" y2="4" />
+                  <line x1="14" y1="1" x2="14" y2="4" />
+                </svg>
+              </div>
+              <h3 class="role-card-title">Act as the Server</h3>
+              <p class="role-card-copy">Greet the customer, use server prompts, build the order on Table 04 with customizations, and check the order total.</p>
+            </div>
+            <button type="button" class="btn-primary" onclick="startRoleplay('server')">
+              Start as Server
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         STEP 3: ROLE-FILTERED PRACTICE WORKSPACE
+         ===================================================================== -->
+    <section id="step3View" class="hidden" aria-labelledby="practiceScenarioTitle">
+      <div class="workspace-topbar">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
+            <span id="practiceScenarioNum" class="scenario-num" style="margin-bottom: 0;">Scenario 01</span>
+            <span id="practiceRoleBadge" class="pill-tag">Customer View</span>
+          </div>
+          <h1 id="practiceScenarioTitle" class="step-heading" style="font-size: 1.5rem; margin-bottom: 0;">Ordering a Coffee</h1>
+        </div>
+
+        <div class="workspace-actions">
+          <button type="button" class="btn-secondary" onclick="switchRole()">Switch Role</button>
+          <button type="button" class="btn-secondary" onclick="goToStep(1)">All Scenarios</button>
+        </div>
+      </div>
+
+      <!-- 3A. CUSTOMER WORKSPACE (Strictly Customer Goals & Customer Phrases) -->
+      <div id="customerWorkspace" class="hidden">
+        <div class="surface-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Your Order Mission</h2>
+            <span id="customerBudgetBadge" class="pill-tag">Budget Limit: $8.50</span>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">
+            Tap any goal or phrase to hear natural English pronunciation. Tap <strong>VN</strong> for a quick Vietnamese refresher.
+          </p>
+          <ul id="customerMissionList" class="mission-list"></ul>
+        </div>
+
+        <div class="surface-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Customer Phrases to Say</h2>
+            <span class="pill-tag">Click to Listen</span>
+          </div>
+          <div id="customerStagesList"></div>
+        </div>
+
+        <div class="ref-drawer">
+          <button type="button" id="customerMenuToggleBtn" class="ref-drawer-btn" onclick="toggleCustomerMenuRef()">
+            <span>Optional Menu &amp; Prices Reference</span>
+            <span id="customerMenuChevron">Show Menu ▾</span>
+          </button>
+          <div id="customerMenuRefBody" class="ref-drawer-body hidden"></div>
+        </div>
+      </div>
+
+      <!-- 3B. SERVER WORKSPACE (Server Prompts + Café Menu + Table 04 POS) -->
+      <div id="serverWorkspace" class="hidden">
+        <div class="surface-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Server Prompts</h2>
+            <span class="pill-tag">Tap Phrase to Speak</span>
+          </div>
+          <div id="serverPromptsList" class="server-prompts-wrap"></div>
+        </div>
+
+        <div class="server-main-grid">
+          <div class="surface-panel" style="margin-bottom: 0;">
+            <div class="panel-header">
+              <h2 class="panel-title">Café Menu</h2>
+              <span class="pill-tag">Open</span>
+            </div>
+            <div id="menuCategoryTabs" class="category-tabs" role="tablist" aria-label="Menu Categories"></div>
+            <div id="menuCardsGrid" class="menu-cards-grid"></div>
+          </div>
+
+          <aside class="pos-card" aria-label="Table 04 Order Register">
+            <div class="pos-header">
+              <div>
+                <div class="scenario-num" style="margin-bottom: 2px;">CURRENT ORDER</div>
+                <h2 class="panel-title">Table 04</h2>
+              </div>
+              <span id="posItemCount" class="pill-tag">0 items</span>
+            </div>
+
+            <div id="posEmptyState" class="pos-empty">
+              Your order will appear here. Add an item from the menu to start.
+            </div>
+
+            <div id="posItemsList" class="pos-items-list hidden"></div>
+
+            <div class="pos-total-row">
+              <span style="font-weight: 700; font-size: 1rem;">Total</span>
+              <span id="posTotalAmount" style="font-weight: 700; font-size: 1.35rem; color: var(--text-primary);">$0.00</span>
+            </div>
+
+            <button type="button" class="check-order-btn" onclick="checkCurrentOrder()">
+              Check Order
+            </button>
+
+            <div id="orderFeedbackBox" class="feedback-box hidden" role="status" aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // INLINE SVG ARTWORK FOR SCENARIOS & MENU ITEMS
+    // =========================================================================
+    const SVG_ART = {
+      sc01: `<svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+        <path d="M26 16c-2 3-2 5.5 0 8.5M36 14c-2 3-2 5.5 0 8.5M46 16c-2 3-2 5.5 0 8.5" stroke="#139AA6" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18 29h32v12a11 11 0 0 1-11 11H29a11 11 0 0 1-11-11V29z" fill="#FFFFFF" stroke="#143A3E" stroke-width="2.4"/>
+        <path d="M50 32h4a6 6 0 0 1 0 12h-4" stroke="#143A3E" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="34" cy="56" rx="22" ry="4" fill="#DCE6E5"/>
+      </svg>`,
+      sc02: `<svg width="96" height="72" viewBox="0 0 96 72" fill="none" aria-hidden="true">
+        <circle cx="32" cy="38" r="18" fill="#FFFFFF" stroke="#143A3E" stroke-width="2.2"/>
+        <circle cx="32" cy="38" r="11" fill="#C49A6C"/>
+        <path d="M58 24h20l-3 28H61l-3-28z" fill="#E8F5E9" stroke="#143A3E" stroke-width="2.2"/>
+        <rect x="56" y="21" width="24" height="5" rx="2.5" fill="#139AA6"/>
+        <circle cx="66" cy="45" r="2.2" fill="#143A3E"/>
+        <circle cx="72" cy="43" r="2.2" fill="#143A3E"/>
+        <circle cx="69" cy="48" r="2.2" fill="#143A3E"/>
+      </svg>`,
+      sc03: `<svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+        <path d="M36 22c-11 0-18 8-18 18 0 9 9 16 18 16s18-7 18-16c0-10-7-18-18-18z" fill="#E55353" stroke="#143A3E" stroke-width="2.2"/>
+        <path d="M36 22c-4-7-11-8-14-5 3 4 8 6 14 5zm0 0c4-7 11-8 14-5-3 4-8 6-14 5z" fill="#2E8B57" stroke="#143A3E" stroke-width="1.8"/>
+        <circle cx="30" cy="36" r="1.5" fill="#FFF7E5"/>
+        <circle cx="41" cy="35" r="1.5" fill="#FFF7E5"/>
+        <circle cx="36" cy="43" r="1.5" fill="#FFF7E5"/>
+      </svg>`,
+      sc04: `<svg width="96" height="72" viewBox="0 0 96 72" fill="none" aria-hidden="true">
+        <path d="M16 32h24v10a9 9 0 0 1-9 9h-6a9 9 0 0 1-9-9V32z" fill="#EBF6F5" stroke="#143A3E" stroke-width="2.2"/>
+        <path d="M28 24v8" stroke="#139AA6" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M52 44c0-7 8-12 18-12s18 5 18 12-8 10-18 10-18-3-18-10z" fill="#E8B86D" stroke="#143A3E" stroke-width="2.2"/>
+        <path d="M60 34c2 5 2 12 0 18M70 32v22M80 34c-2 5-2 12 0 18" stroke="#143A3E" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>`,
+      coffeeHot: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M8 14h16v7a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-7z" fill="#8B5A2B" stroke="#143A3E" stroke-width="2"/>
+        <path d="M24 15h2.5a3.5 3.5 0 0 1 0 7H24" stroke="#143A3E" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M13 8c-1 1.5-1 3 0 4.5M19 7c-1 1.5-1 3 0 4.5" stroke="#139AA6" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
+      coffeeIced: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M11 12h14l-2 17H13l-2-17z" fill="#FFFDF9" stroke="#143A3E" stroke-width="2"/>
+        <path d="M12.2 18h11.6l-1.2 10h-9.2l-1.2-10z" fill="#7B4B2A"/>
+        <path d="M20 12l3-6h3" stroke="#139AA6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      tea: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="20" r="9" fill="#9BD18B" stroke="#143A3E" stroke-width="2"/>
+        <path d="M18 11c0-3 3-5 6-5" stroke="#143A3E" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
+      coldDrink: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="11" y="9" width="14" height="20" rx="3" fill="#EBF6F5" stroke="#143A3E" stroke-width="2"/>
+        <path d="M11.5 16h13v11.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V16z" fill="#8CD3D8"/>
+        <path d="M19 9l2-4h3" stroke="#143A3E" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
+      pastry: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M6 22c0-5 5-8 12-8s12 3 12 8-5 6-12 6-12-1-12-6z" fill="#E8B86D" stroke="#143A3E" stroke-width="2"/>
+        <path d="M12 15v12M18 14v14M24 15v12" stroke="#143A3E" stroke-width="1.6"/>
+      </svg>`
+    };
+
+    // =========================================================================
+    // CATALOG DATA: MENU ITEMS, SCENARIOS & SERVER PROMPTS
+    // =========================================================================
+    const MENU_ITEMS = [
+      {
+        id: 'iced-coffee',
+        name: 'Iced Coffee',
+        viName: 'Cà phê đá',
+        category: 'Coffee',
+        basePrice: 4.00,
+        priceRange: '$3.50–$4.75',
+        svg: SVG_ART.coffeeIced,
+        customizable: true,
+        defaults: { size: 'Medium', milk: 'No milk', sugar: 'Regular sugar', ice: 'Regular ice', extra: false }
+      },
+      {
+        id: 'hot-coffee',
+        name: 'Hot Coffee',
+        viName: 'Cà phê nóng',
+        category: 'Coffee',
+        basePrice: 3.25,
+        priceRange: '$2.75–$4.00',
+        svg: SVG_ART.coffeeHot,
+        customizable: true,
+        defaults: { size: 'Medium', milk: 'No milk', sugar: 'Regular sugar', ice: 'Hot', extra: false }
+      },
+      {
+        id: 'iced-latte',
+        name: 'Iced Latte',
+        viName: 'Cà phê sữa tươi đá (Latte đá)',
+        category: 'Coffee',
+        basePrice: 4.50,
+        priceRange: '$4.00–$5.25',
+        svg: SVG_ART.coffeeIced,
+        customizable: true,
+        defaults: { size: 'Medium', milk: 'Regular milk', sugar: 'Regular sugar', ice: 'Regular ice', extra: false }
+      },
+      {
+        id: 'matcha-boba',
+        name: 'Matcha Boba Tea',
+        viName: 'Trà sữa trân châu Matcha',
+        category: 'Tea',
+        basePrice: 5.00,
+        priceRange: '$4.50–$5.75',
+        svg: SVG_ART.tea,
+        customizable: true,
+        defaults: { size: 'Medium', milk: 'Regular milk', sugar: 'Regular sugar', ice: 'Regular ice', extra: false }
+      },
+      {
+        id: 'warm-honey-tea',
+        name: 'Warm Honey Tea',
+        viName: 'Trà mật ong ấm',
+        category: 'Tea',
+        basePrice: 3.50,
+        priceRange: '$3.00–$4.25',
+        svg: SVG_ART.tea,
+        customizable: true,
+        defaults: { size: 'Medium', milk: 'No milk', sugar: 'Less sugar', ice: 'Hot', extra: false }
+      },
+      {
+        id: 'strawberry-smoothie',
+        name: 'Strawberry Smoothie',
+        viName: 'Sinh tố dâu tây',
+        category: 'Other Drinks',
+        basePrice: 5.25,
+        priceRange: '$4.75–$6.00',
+        svg: SVG_ART.coldDrink,
+        customizable: true,
+        defaults: { size: 'Medium', milk: 'Regular milk', sugar: 'Regular sugar', ice: 'Regular ice', extra: false }
+      },
+      {
+        id: 'bottled-water',
+        name: 'Bottled Water',
+        viName: 'Nước suối đóng chai',
+        category: 'Other Drinks',
+        basePrice: 2.00,
+        priceRange: '$2.00',
+        svg: SVG_ART.coldDrink,
+        customizable: false,
+        defaults: { size: 'Medium', milk: 'No milk', sugar: 'No sugar', ice: 'Regular ice', extra: false }
+      },
+      {
+        id: 'butter-croissant',
+        name: 'Butter Croissant',
+        viName: 'Bánh sừng bò bơ',
+        category: 'Other Drinks',
+        basePrice: 3.50,
+        priceRange: '$3.50',
+        svg: SVG_ART.pastry,
+        customizable: false,
+        defaults: { size: 'Medium', milk: 'No milk', sugar: 'No sugar', ice: 'Hot', extra: false }
+      }
+    ];
+
+    const MENU_TABS = ['Coffee', 'Tea', 'Other Drinks'];
+
+    const VI_CUSTOM_HINTS = {
+      size: 'Kích cỡ: Nhỏ (Small) · Vừa (Medium) · Lớn (Large)',
+      milk: 'Sữa: Sữa thường · Sữa yến mạch (Oat) · Sữa hạnh nhân (Almond) · Không sữa',
+      sugar: 'Đường: Bình thường · Ít đường (Less) · Không đường (No sugar)',
+      ice: 'Đá/Nhiệt độ: Đá vừa · Ít đá · Không đá · Nóng (Hot)',
+      extra: 'Thêm sữa chua (+$0.75)'
+    };
+
+    const SCENARIOS = [
+      {
+        id: 'sc-01',
+        number: '01',
+        title: 'Ordering a Coffee',
+        description: 'Order a Medium Iced Latte with Oat milk and a Bottled Water within your budget.',
+        artBg: '#E6F2F0',
+        svg: SVG_ART.sc01,
+        budget: 8.50,
+        goals: [
+          {
+            label: 'Order 1 Medium Iced Latte with Oat milk',
+            vi: 'Gọi 1 ly Latte đá cỡ vừa với sữa yến mạch',
+            speak: 'I would like one Medium Iced Latte with Oat milk, please.'
+          },
+          {
+            label: 'Add 1 Bottled Water to your order',
+            vi: 'Gọi thêm 1 chai nước suối đóng chai',
+            speak: 'Could I also get one bottle of water, please?'
+          },
+          {
+            label: 'Keep your total under $8.50',
+            vi: 'Giữ tổng tiền dưới $8.50',
+            speak: 'Does that stay under eight dollars and fifty cents?'
+          }
+        ],
+        stages: [
+          {
+            title: '1. Greeting & Ordering',
+            phrases: [
+              { en: 'Hi! Could I please order a drink?', vi: 'Chào bạn! Cho mình gọi đồ uống nhé?' },
+              { en: 'I would like a Medium Iced Latte, please.', vi: 'Cho mình một ly Latte đá cỡ vừa nhé.' },
+              { en: 'Can I add a bottle of water as well?', vi: 'Mình gọi thêm một chai nước suối nữa được không?' }
+            ]
+          },
+          {
+            title: '2. Customizing',
+            phrases: [
+              { en: 'Could you make the latte with Oat milk instead?', vi: 'Bạn làm ly latte với sữa yến mạch thay thế giúp mình nhé?' },
+              { en: 'Regular sugar and regular ice are great, thank you.', vi: 'Đường bình thường và đá bình thường là ổn rồi, cảm ơn bạn.' }
+            ]
+          },
+          {
+            title: '3. Finishing & Paying',
+            phrases: [
+              { en: 'How much is my total today?', vi: 'Hôm nay tổng cộng của mình hết bao nhiêu tiền vậy?' },
+              { en: 'That is everything for me. Thank you!', vi: 'Mình chỉ gọi vậy thôi. Cảm ơn bạn!' }
+            ]
+          }
+        ],
+        targetItems: [
+          { itemId: 'iced-latte', name: 'Iced Latte', qty: 1, size: 'Medium', milk: 'Oat milk', sugar: null, ice: null, extra: false },
+          { itemId: 'bottled-water', name: 'Bottled Water', qty: 1, size: null, milk: null, sugar: null, ice: null, extra: false }
+        ]
+      },
+      {
+        id: 'sc-02',
+        number: '02',
+        title: 'Ordering for Two People',
+        description: 'Order a Large Hot Coffee with Less sugar and a Medium Matcha Boba Tea with Less ice.',
+        artBg: '#E4F1EC',
+        svg: SVG_ART.sc02,
+        budget: 11.00,
+        goals: [
+          {
+            label: 'Order 1 Large Hot Coffee with Less sugar',
+            vi: 'Gọi 1 ly Cà phê nóng cỡ lớn, ít đường',
+            speak: 'I would like one Large Hot Coffee with less sugar, please.'
+          },
+          {
+            label: 'Order 1 Medium Matcha Boba Tea with Less ice',
+            vi: 'Gọi 1 ly Trà sữa trân châu Matcha cỡ vừa, ít đá',
+            speak: 'And for my friend, one Medium Matcha Boba Tea with less ice.'
+          },
+          {
+            label: 'Keep your total under $11.00',
+            vi: 'Giữ tổng tiền cho cả hai món dưới $11.00',
+            speak: 'Is the total under eleven dollars?'
+          }
+        ],
+        stages: [
+          {
+            title: '1. Greeting & Ordering',
+            phrases: [
+              { en: 'Hello! I am ordering two drinks for two people.', vi: 'Xin chào! Mình gọi hai đồ uống cho hai người.' },
+              { en: 'I would like a Large Hot Coffee and a Medium Matcha Boba Tea.', vi: 'Cho mình một Cà phê nóng cỡ lớn và một Trà sữa trân châu Matcha cỡ vừa.' }
+            ]
+          },
+          {
+            title: '2. Customizing',
+            phrases: [
+              { en: 'Can the Hot Coffee have less sugar, please?', vi: 'Cà phê nóng cho ít đường giúp mình nhé?' },
+              { en: 'Please make the Matcha Boba Tea with less ice.', vi: 'Làm Trà sữa trân châu Matcha ít đá giúp mình nhé.' }
+            ]
+          },
+          {
+            title: '3. Finishing & Paying',
+            phrases: [
+              { en: 'How much does both together cost?', vi: 'Cả hai món tổng cộng bao nhiêu tiền vậy bạn?' },
+              { en: 'Thank you so much for your help!', vi: 'Cảm ơn bạn rất nhiều!' }
+            ]
+          }
+        ],
+        targetItems: [
+          { itemId: 'hot-coffee', name: 'Hot Coffee', qty: 1, size: 'Large', milk: null, sugar: 'Less sugar', ice: null, extra: false },
+          { itemId: 'matcha-boba', name: 'Matcha Boba Tea', qty: 1, size: 'Medium', milk: null, sugar: null, ice: 'Less ice', extra: false }
+        ]
+      },
+      {
+        id: 'sc-03',
+        number: '03',
+        title: 'A Special Drink Request',
+        description: 'Order a Large Strawberry Smoothie with No sugar and Extra yogurt (+$0.75).',
+        artBg: '#FCEAEA',
+        svg: SVG_ART.sc03,
+        budget: 8.00,
+        goals: [
+          {
+            label: 'Order 1 Large Strawberry Smoothie',
+            vi: 'Gọi 1 ly Sinh tố dâu tây cỡ lớn',
+            speak: 'Could I order a Large Strawberry Smoothie, please?'
+          },
+          {
+            label: 'Ask for No sugar and Extra yogurt (+$0.75)',
+            vi: 'Yêu cầu Không đường và Thêm sữa chua (+$0.75)',
+            speak: 'Please make it with no sugar, and add extra yogurt.'
+          },
+          {
+            label: 'Stay within your $8.00 budget',
+            vi: 'Giữ tổng tiền trong ngân sách $8.00',
+            speak: 'How much is that with the extra yogurt?'
+          }
+        ],
+        stages: [
+          {
+            title: '1. Greeting & Ordering',
+            phrases: [
+              { en: 'Hi! Could I get a Large Strawberry Smoothie?', vi: 'Chào bạn! Cho mình một ly Sinh tố dâu tây cỡ lớn nhé?' }
+            ]
+          },
+          {
+            title: '2. Customizing',
+            phrases: [
+              { en: 'Could you make it with no sugar, please?', vi: 'Bạn pha không đường giúp mình được không?' },
+              { en: 'I would like to add extra yogurt to it.', vi: 'Mình muốn thêm sữa chua vào ly sinh tố này.' }
+            ]
+          },
+          {
+            title: '3. Finishing & Paying',
+            phrases: [
+              { en: 'What is the total for my smoothie?', vi: 'Tổng tiền ly sinh tố của mình là bao nhiêu?' },
+              { en: 'Great, thank you!', vi: 'Tuyệt vời, cảm ơn bạn!' }
+            ]
+          }
+        ],
+        targetItems: [
+          { itemId: 'strawberry-smoothie', name: 'Strawberry Smoothie', qty: 1, size: 'Large', milk: null, sugar: 'No sugar', ice: null, extra: true }
+        ]
+      },
+      {
+        id: 'sc-04',
+        number: '04',
+        title: 'Morning Tea & Pastry',
+        description: 'Order a Small Warm Honey Tea and a Butter Croissant under $8.50.',
+        artBg: '#F9F0DF',
+        svg: SVG_ART.sc04,
+        budget: 8.50,
+        goals: [
+          {
+            label: 'Order 1 Small Warm Honey Tea',
+            vi: 'Gọi 1 ly Trà mật ong ấm cỡ nhỏ',
+            speak: 'Good morning! I would like a Small Warm Honey Tea, please.'
+          },
+          {
+            label: 'Add 1 Butter Croissant',
+            vi: 'Gọi thêm 1 Bánh sừng bò bơ',
+            speak: 'Could I also get a Butter Croissant, please?'
+          },
+          {
+            label: 'Keep your total under $8.50',
+            vi: 'Giữ tổng tiền dưới $8.50',
+            speak: 'How much does that come to altogether?'
+          }
+        ],
+        stages: [
+          {
+            title: '1. Greeting & Ordering',
+            phrases: [
+              { en: 'Good morning! I would like a Small Warm Honey Tea.', vi: 'Chào buổi sáng! Cho mình một ly Trà mật ong ấm cỡ nhỏ.' },
+              { en: 'Could I add a Butter Croissant to my order?', vi: 'Cho mình gọi thêm một Bánh sừng bò bơ nhé?' }
+            ]
+          },
+          {
+            title: '2. Customizing',
+            phrases: [
+              { en: 'Warm is great for both the tea and the croissant.', vi: 'Cả trà và bánh đều ấm là ngon nhất, cảm ơn bạn.' }
+            ]
+          },
+          {
+            title: '3. Finishing & Paying',
+            phrases: [
+              { en: 'How much is everything together?', vi: 'Tất cả hết bao nhiêu tiền vậy bạn?' },
+              { en: 'Thank you! Have a nice day.', vi: 'Cảm ơn bạn! Chúc bạn một ngày tốt lành.' }
+            ]
+          }
+        ],
+        targetItems: [
+          { itemId: 'warm-honey-tea', name: 'Warm Honey Tea', qty: 1, size: 'Small', milk: null, sugar: null, ice: null, extra: false },
+          { itemId: 'butter-croissant', name: 'Butter Croissant', qty: 1, size: null, milk: null, sugar: null, ice: null, extra: false }
+        ]
+      }
+    ];
+
+    const SERVER_PROMPTS = [
+      { en: 'Hello! Welcome in. What can I get for you?', vi: 'Xin chào! Mời bạn vào. Mình có thể giúp gì cho bạn ạ?' },
+      { en: 'What size would you like—Small, Medium, or Large?', vi: 'Bạn muốn chọn cỡ Nhỏ, Vừa hay Lớn ạ?' },
+      { en: 'What kind of milk would you like?', vi: 'Bạn muốn dùng loại sữa nào ạ?' },
+      { en: 'Would you like regular sugar, less sugar, or no sugar?', vi: 'Bạn muốn đường bình thường, ít đường hay không đường ạ?' },
+      { en: 'Would you like any extras, like extra yogurt?', vi: 'Bạn có muốn thêm gì không, như thêm sữa chua?' },
+      { en: 'Would you like anything else today?', vi: 'Hôm nay bạn có muốn gọi thêm món gì nữa không ạ?' },
+      {
+        en: () => `That will be $${getOrderTotal().toFixed(2)}.`,
+        vi: () => `Tổng cộng của bạn hết $${getOrderTotal().toFixed(2)} ạ.`
+      },
+      { en: 'Thank you! Your order will be ready shortly.', vi: 'Cảm ơn bạn! Đồ uống của bạn sẽ có ngay ạ.' }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      step: 1,
+      scenarioId: 'sc-01',
+      role: null, // 'customer' | 'server'
+      activeTab: 'Coffee',
+      customerMenuOpen: false,
+      speechRate: 1.0,
+      selectedVoiceURI: '',
+      voices: [],
+      showAllVn: false,
+      vnMap: {},
+      cart: [],
+      speakingEl: null
+    };
+
+    // =========================================================================
+    // SPEECH SYNTHESIS (NATIVE WEB SPEECH API)
+    // =========================================================================
+    function loadVoices() {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        const list = window.speechSynthesis.getVoices() || [];
+        const enVoices = list.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        state.voices = enVoices.length > 0 ? enVoices : list;
+
+        const select = document.getElementById('voiceSelect');
+        if (!select) return;
+
+        const currentVal = state.selectedVoiceURI;
+        select.innerHTML = '<option value="">Default English Voice</option>';
+        state.voices.forEach(v => {
+          const opt = document.createElement('option');
+          opt.value = v.voiceURI;
+          opt.textContent = `${v.name} (${v.lang})`;
+          if (v.voiceURI === currentVal) opt.selected = true;
+          select.appendChild(opt);
+        });
+      } catch (err) {
+        console.warn('Voice loading notice:', err);
+      }
+    }
+
+    function setSpeechRate(rate) {
+      state.speechRate = rate;
+      document.getElementById('speedNormalBtn').classList.toggle('is-active', rate === 1.0);
+      document.getElementById('speedSlowBtn').classList.toggle('is-active', rate === 0.75);
+      showToast(rate === 0.75 ? 'Speech speed: 0.75x Clear' : 'Speech speed: 1.0x Normal');
+    }
+
+    function setSelectedVoice(uri) {
+      state.selectedVoiceURI = uri;
+    }
+
+    function clearSpeakingHighlight() {
+      if (state.speakingEl) {
+        state.speakingEl.classList.remove('is-speaking');
+        state.speakingEl = null;
+      }
+    }
+
+    function speakText(text, hostEl) {
+      if (!text) return;
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('Speech synthesis is not available in this browser.');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        clearSpeakingHighlight();
+
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = state.speechRate;
+        utter.pitch = 1.0;
+
+        if (state.selectedVoiceURI) {
+          const chosen = state.voices.find(v => v.voiceURI === state.selectedVoiceURI);
+          if (chosen) utter.voice = chosen;
+        }
+
+        if (hostEl) {
+          const container = hostEl.closest('.speakable-box, .server-prompt-chip') || hostEl;
+          container.classList.add('is-speaking');
+          state.speakingEl = container;
+        }
+
+        utter.onend = () => clearSpeakingHighlight();
+        utter.onerror = () => clearSpeakingHighlight();
+
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        clearSpeakingHighlight();
+        showToast('Unable to play audio right now.');
+      }
+    }
+
+    // =========================================================================
+    // VIETNAMESE (VN) TRANSLATION TOGGLES
+    // =========================================================================
+    function isVnShown(key) {
+      return Boolean(state.showAllVn || state.vnMap[key]);
+    }
+
+    function vnPillHtml(key) {
+      const active = isVnShown(key);
+      return `<button type="button" id="vn-pill-${key}" class="vn-pill ${active ? 'is-active' : ''}" aria-expanded="${active}" title="Vietnamese translation / Nghĩa tiếng Việt" onclick="toggleVnItem(event, '${key}')">VN</button>`;
+    }
+
+    function toggleVnItem(event, key) {
+      if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+      if (state.showAllVn && state.vnMap[key] === undefined) {
+        state.showAllVn = false;
+        syncGlobalVnUi();
+      }
+      state.vnMap[key] = !state.vnMap[key];
+      const shown = Boolean(state.vnMap[key]);
+
+      const note = document.getElementById(`vn-line-${key}`);
+      const pill = document.getElementById(`vn-pill-${key}`);
+      if (note) note.classList.toggle('hidden', !shown);
+      if (pill) {
+        pill.classList.toggle('is-active', shown);
+        pill.setAttribute('aria-expanded', String(shown));
+      }
+    }
+
+    function toggleAllVietnamese() {
+      state.showAllVn = !state.showAllVn;
+      state.vnMap = {};
+      syncGlobalVnUi();
+      if (state.step === 3) {
+        renderWorkspace();
+      }
+      showToast(state.showAllVn ? 'Vietnamese meanings: Shown' : 'Vietnamese meanings: Hidden');
+    }
+
+    function syncGlobalVnUi() {
+      const btn = document.getElementById('globalVnBtn');
+      const status = document.getElementById('globalVnStatus');
+      btn.classList.toggle('is-on', state.showAllVn);
+      btn.setAttribute('aria-pressed', String(state.showAllVn));
+      status.textContent = state.showAllVn ? 'On' : 'Off';
+    }
+
+    // =========================================================================
+    // NAVIGATION & 3-STEP FLOW
+    // =========================================================================
+    function getScenario() {
+      return SCENARIOS.find(s => s.id === state.scenarioId) || SCENARIOS[0];
+    }
+
+    function goToStep(stepNum) {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      clearSpeakingHighlight();
+
+      state.step = stepNum;
+      document.getElementById('step1View').classList.toggle('hidden', stepNum !== 1);
+      document.getElementById('step2View').classList.toggle('hidden', stepNum !== 2);
+      document.getElementById('step3View').classList.toggle('hidden', stepNum !== 3);
+
+      if (stepNum === 1) {
+        renderScenarioGrid();
+      } else if (stepNum === 2) {
+        renderRoleStep();
+      } else if (stepNum === 3) {
+        renderWorkspace();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectScenario(scenarioId) {
+      state.scenarioId = scenarioId;
+      state.role = null;
+      state.cart = [];
+      goToStep(2);
+    }
+
+    function startRoleplay(role) {
+      state.role = role;
+      state.cart = [];
+      state.customerMenuOpen = false;
+      state.vnMap = {};
+      const fb = document.getElementById('orderFeedbackBox');
+      if (fb) fb.classList.add('hidden');
+      goToStep(3);
+    }
+
+    function switchRole() {
+      const nextRole = state.role === 'customer' ? 'server' : 'customer';
+      startRoleplay(nextRole);
+      showToast(`Switched to ${nextRole === 'customer' ? 'Customer' : 'Server'}`);
+    }
+
+    // =========================================================================
+    // STEP 1 & STEP 2 RENDERERS
+    // =========================================================================
+    function renderScenarioGrid() {
+      const grid = document.getElementById('scenarioGrid');
+      grid.innerHTML = SCENARIOS.map(sc => `
+        <article class="scenario-card">
+          <div class="scenario-art" style="background-color: ${sc.artBg};">
+            ${sc.svg}
+          </div>
+          <div class="scenario-body">
+            <div class="scenario-num">${sc.number}</div>
+            <h2 class="scenario-title">${escapeHtml(sc.title)}</h2>
+            <p class="scenario-desc">${escapeHtml(sc.description)}</p>
+            <div class="scenario-meta">
+              <span class="budget-chip">Budget $${sc.budget.toFixed(2)}</span>
+              <button type="button" class="btn-primary" onclick="selectScenario('${sc.id}')">Start</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderRoleStep() {
+      const sc = getScenario();
+      document.getElementById('step2ScenarioMeta').textContent = `SCENARIO ${sc.number}`;
+      document.getElementById('step2ScenarioTitle').textContent = sc.title;
+      document.getElementById('step2ScenarioDesc').textContent = sc.description;
+      document.getElementById('step2BudgetBadge').textContent = `Budget: $${sc.budget.toFixed(2)}`;
+    }
+
+    // =========================================================================
+    // STEP 3 RENDERERS (STRICTLY ROLE-FILTERED)
+    // =========================================================================
+    function renderWorkspace() {
+      const sc = getScenario();
+      const isCustomer = state.role === 'customer';
+
+      document.getElementById('practiceScenarioNum').textContent = `Scenario ${sc.number}`;
+      document.getElementById('practiceRoleBadge').textContent = isCustomer ? 'Customer View' : 'Server View';
+      document.getElementById('practiceScenarioTitle').textContent = sc.title;
+
+      document.getElementById('customerWorkspace').classList.toggle('hidden', !isCustomer);
+      document.getElementById('serverWorkspace').classList.toggle('hidden', isCustomer);
+
+      if (isCustomer) {
+        renderCustomerView(sc);
+      } else {
+        renderServerView();
+      }
+    }
+
+    function renderCustomerView(sc) {
+      document.getElementById('customerBudgetBadge').textContent = `Budget Limit: $${sc.budget.toFixed(2)}`;
+
+      // Order Mission list
+      document.getElementById('customerMissionList').innerHTML = sc.goals.map((g, idx) => {
+        const key = `goal-${sc.id}-${idx}`;
+        const shown = isVnShown(key);
+        const safeSpeak = escapeJsString(g.speak);
+        return `
+          <li>
+            <div class="speakable-box" role="button" tabindex="0" onclick="speakText('${safeSpeak}', this)" onkeydown="handleSpeakKey(event, '${safeSpeak}', this)">
+              <div class="speakable-row">
+                <div class="speakable-main">
+                  <span class="budget-chip" style="padding: 2px 8px;">${idx + 1}</span>
+                  <span>${escapeHtml(g.label)}</span>
+                </div>
+                <div class="speakable-controls">
+                  ${vnPillHtml(key)}
+                  <span class="listen-hint">Listen</span>
+                </div>
+              </div>
+              <div id="vn-line-${key}" class="vn-translation-line ${shown ? '' : 'hidden'}">${escapeHtml(g.vi)}</div>
+            </div>
+          </li>
+        `;
+      }).join('');
+
+      // Staged Customer Phrases
+      document.getElementById('customerStagesList').innerHTML = sc.stages.map((st, sIdx) => `
+        <div class="stage-block">
+          <div class="stage-heading">${escapeHtml(st.title)}</div>
+          <div class="phrase-stack">
+            ${st.phrases.map((p, pIdx) => {
+              const key = `phrase-${sc.id}-${sIdx}-${pIdx}`;
+              const shown = isVnShown(key);
+              const safeSpeak = escapeJsString(p.en);
+              return `
+                <div class="speakable-box" role="button" tabindex="0" onclick="speakText('${safeSpeak}', this)" onkeydown="handleSpeakKey(event, '${safeSpeak}', this)">
+                  <div class="speakable-row">
+                    <div class="speakable-main">
+                      <span>${escapeHtml(p.en)}</span>
+                    </div>
+                    <div class="speakable-controls">
+                      ${vnPillHtml(key)}
+                      <span class="listen-hint">Speak</span>
+                    </div>
+                  </div>
+                  <div id="vn-line-${key}" class="vn-translation-line ${shown ? '' : 'hidden'}">${escapeHtml(p.vi)}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // Optional Collapsed Menu Reference
+      const body = document.getElementById('customerMenuRefBody');
+      const chev = document.getElementById('customerMenuChevron');
+      body.classList.toggle('hidden', !state.customerMenuOpen);
+      chev.textContent = state.customerMenuOpen ? 'Hide Menu ▴' : 'Show Menu ▾';
+
+      body.innerHTML = MENU_ITEMS.map(item => {
+        const key = `ref-${item.id}`;
+        const shown = isVnShown(key);
+        return `
+          <div class="ref-item-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+              <strong style="font-size: 0.88rem; color: var(--text-primary);">${escapeHtml(item.name)}</strong>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">${escapeHtml(item.priceRange)}</span>
+                ${vnPillHtml(key)}
+              </div>
+            </div>
+            <div id="vn-line-${key}" class="vn-translation-line ${shown ? '' : 'hidden'}">${escapeHtml(item.viName)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCustomerMenuRef() {
+      state.customerMenuOpen = !state.customerMenuOpen;
+      document.getElementById('customerMenuRefBody').classList.toggle('hidden', !state.customerMenuOpen);
+      document.getElementById('customerMenuChevron').textContent = state.customerMenuOpen ? 'Hide Menu ▴' : 'Show Menu ▾';
+    }
+
+    // =========================================================================
+    // SERVER WORKSPACE: PROMPTS, MENU TABS & TABLE 04 POS
+    // =========================================================================
+    function renderServerView() {
+      renderServerPrompts();
+      renderMenuTabs();
+      renderMenuCards();
+      renderPosTicket();
+    }
+
+    function renderServerPrompts() {
+      const container = document.getElementById('serverPromptsList');
+      container.innerHTML = SERVER_PROMPTS.map((p, idx) => {
+        const enText = typeof p.en === 'function' ? p.en() : p.en;
+        const viText = typeof p.vi === 'function' ? p.vi() : p.vi;
+        const key = `srv-${idx}`;
+        const shown = isVnShown(key);
+        const safeSpeak = escapeJsString(enText);
+        return `
+          <div class="server-prompt-chip" role="button" tabindex="0" onclick="speakText('${safeSpeak}', this)" onkeydown="handleSpeakKey(event, '${safeSpeak}', this)">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 0.86rem; font-weight: 600; color: var(--text-primary);">${escapeHtml(enText)}</span>
+              ${vnPillHtml(key)}
+            </div>
+            <div id="vn-line-${key}" class="vn-translation-line ${shown ? '' : 'hidden'}">${escapeHtml(viText)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMenuTabs() {
+      const tabsEl = document.getElementById('menuCategoryTabs');
+      tabsEl.innerHTML = MENU_TABS.map(tab => `
+        <button type="button" role="tab" aria-selected="${state.activeTab === tab}" class="tab-pill ${state.activeTab === tab ? 'is-active' : ''}" onclick="setMenuTab('${tab}')">
+          ${escapeHtml(tab)}
+        </button>
+      `).join('');
+    }
+
+    function setMenuTab(tab) {
+      state.activeTab = tab;
+      renderMenuTabs();
+      renderMenuCards();
+    }
+
+    function renderMenuCards() {
+      const grid = document.getElementById('menuCardsGrid');
+      const items = MENU_ITEMS.filter(m => m.category === state.activeTab);
+
+      grid.innerHTML = items.map(item => {
+        const key = `menu-${item.id}`;
+        const shown = isVnShown(key);
+        const safeName = escapeJsString(item.name);
+        return `
+          <div class="menu-item-card">
+            <div>
+              <div class="menu-item-top">
+                <div class="menu-thumb">${item.svg}</div>
+                <div style="min-width: 0; flex: 1;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+                    <span style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">${escapeHtml(item.category)}</span>
+                    ${vnPillHtml(key)}
+                  </div>
+                  <div class="menu-item-name">${escapeHtml(item.name)}</div>
+                  <div class="menu-item-price">${escapeHtml(item.priceRange)}</div>
+                </div>
+              </div>
+              <div id="vn-line-${key}" class="vn-translation-line ${shown ? '' : 'hidden'}">${escapeHtml(item.viName)}</div>
+            </div>
+
+            <div class="menu-item-actions">
+              <button type="button" class="icon-speak-btn" title="Listen to ${escapeHtml(item.name)}" aria-label="Listen to ${escapeHtml(item.name)}" onclick="speakText('${safeName}', this)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                </svg>
+              </button>
+              <button type="button" class="btn-primary" style="padding: 7px 13px; font-size: 0.82rem;" onclick="addItemToCart('${item.id}')">
+                + Add
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addItemToCart(itemId) {
+      const cat = MENU_ITEMS.find(m => m.id === itemId);
+      if (!cat) return;
+
+      state.cart.push({
+        uid: `pos-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        itemId: cat.id,
+        name: cat.name,
+        viName: cat.viName,
+        basePrice: cat.basePrice,
+        customizable: cat.customizable,
+        size: cat.defaults.size,
+        milk: cat.defaults.milk,
+        sugar: cat.defaults.sugar,
+        ice: cat.defaults.ice,
+        extra: cat.defaults.extra,
+        qty: 1
+      });
+
+      document.getElementById('orderFeedbackBox').classList.add('hidden');
+      renderPosTicket();
+      renderServerPrompts();
+    }
+
+    function getItemUnitPrice(item) {
+      let price = item.basePrice;
+      if (item.customizable) {
+        if (item.size === 'Small') price -= 0.50;
+        if (item.size === 'Large') price += 0.75;
+        if (item.milk === 'Oat milk' || item.milk === 'Almond milk') price += 0.50;
+        if (item.extra) price += 0.75;
+      }
+      return Math.max(0.50, Number(price.toFixed(2)));
+    }
+
+    function getOrderTotal() {
+      return state.cart.reduce((sum, item) => sum + getItemUnitPrice(item) * item.qty, 0);
+    }
+
+    function getTotalQty() {
+      return state.cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function updateCartField(uid, field, value) {
+      const item = state.cart.find(c => c.uid === uid);
+      if (!item) return;
+      item[field] = value;
+      document.getElementById('orderFeedbackBox').classList.add('hidden');
+      renderPosTicket();
+      renderServerPrompts();
+    }
+
+    function adjustCartQty(uid, delta) {
+      const item = state.cart.find(c => c.uid === uid);
+      if (!item) return;
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        removeCartItem(uid);
+        return;
+      }
+      item.qty = nextQty;
+      document.getElementById('orderFeedbackBox').classList.add('hidden');
+      renderPosTicket();
+      renderServerPrompts();
+    }
+
+    function removeCartItem(uid) {
+      state.cart = state.cart.filter(c => c.uid !== uid);
+      document.getElementById('orderFeedbackBox').classList.add('hidden');
+      renderPosTicket();
+      renderServerPrompts();
+    }
+
+    function renderPosTicket() {
+      const count = getTotalQty();
+      const total = getOrderTotal();
+
+      document.getElementById('posItemCount').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+      document.getElementById('posTotalAmount').textContent = `$${total.toFixed(2)}`;
+
+      const emptyBox = document.getElementById('posEmptyState');
+      const listEl = document.getElementById('posItemsList');
+
+      if (state.cart.length === 0) {
+        emptyBox.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      listEl.classList.remove('hidden');
+
+      listEl.innerHTML = state.cart.map(item => {
+        const unit = getItemUnitPrice(item);
+        const key = `pos-${item.uid}`;
+        const shown = isVnShown(key);
+
+        const customBlock = item.customizable ? `
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
+            <span class="field-label" style="margin-bottom: 0;">CUSTOMIZATIONS</span>
+            ${vnPillHtml(key)}
+          </div>
+
+          <div id="vn-line-${key}" class="vn-translation-line ${shown ? '' : 'hidden'}" style="margin-top: 8px; padding: 8px; border-top: none; background-color: var(--bg-surface); border-radius: 10px; border: 1px solid var(--border);">
+            <div>${escapeHtml(VI_CUSTOM_HINTS.size)}</div>
+            <div>${escapeHtml(VI_CUSTOM_HINTS.milk)}</div>
+            <div>${escapeHtml(VI_CUSTOM_HINTS.sugar)}</div>
+            <div>${escapeHtml(VI_CUSTOM_HINTS.ice)}</div>
+          </div>
+
+          <div class="custom-grid">
+            <div>
+              <label class="field-label">Size</label>
+              <select onchange="updateCartField('${item.uid}', 'size', this.value)">
+                <option value="Small" ${item.size === 'Small' ? 'selected' : ''}>Small (-$0.50)</option>
+                <option value="Medium" ${item.size === 'Medium' ? 'selected' : ''}>Medium</option>
+                <option value="Large" ${item.size === 'Large' ? 'selected' : ''}>Large (+$0.75)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Milk</label>
+              <select onchange="updateCartField('${item.uid}', 'milk', this.value)">
+                <option value="Regular milk" ${item.milk === 'Regular milk' ? 'selected' : ''}>Regular milk</option>
+                <option value="Oat milk" ${item.milk === 'Oat milk' ? 'selected' : ''}>Oat milk (+$0.50)</option>
+                <option value="Almond milk" ${item.milk === 'Almond milk' ? 'selected' : ''}>Almond milk (+$0.50)</option>
+                <option value="No milk" ${item.milk === 'No milk' ? 'selected' : ''}>No milk</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Sugar</label>
+              <select onchange="updateCartField('${item.uid}', 'sugar', this.value)">
+                <option value="Regular sugar" ${item.sugar === 'Regular sugar' ? 'selected' : ''}>Regular sugar</option>
+                <option value="Less sugar" ${item.sugar === 'Less sugar' ? 'selected' : ''}>Less sugar</option>
+                <option value="No sugar" ${item.sugar === 'No sugar' ? 'selected' : ''}>No sugar</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Ice / Temp</label>
+              <select onchange="updateCartField('${item.uid}', 'ice', this.value)">
+                <option value="Regular ice" ${item.ice === 'Regular ice' ? 'selected' : ''}>Regular ice</option>
+                <option value="Less ice" ${item.ice === 'Less ice' ? 'selected' : ''}>Less ice</option>
+                <option value="No ice" ${item.ice === 'No ice' ? 'selected' : ''}>No ice</option>
+                <option value="Hot" ${item.ice === 'Hot' ? 'selected' : ''}>Hot</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="extra-row">
+            <input type="checkbox" ${item.extra ? 'checked' : ''} onchange="updateCartField('${item.uid}', 'extra', this.checked)" />
+            <span>Extra yogurt (+$0.75)</span>
+            <span class="${shown ? '' : 'hidden'}" style="color: var(--accent-dark); font-size: 0.76rem;">(${escapeHtml(VI_CUSTOM_HINTS.extra)})</span>
+          </label>
+        ` : '';
+
+        return `
+          <div class="pos-line-item">
+            <div class="pos-line-top">
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-primary);">${escapeHtml(item.name)}</div>
+                <div class="${shown ? '' : 'hidden'}" style="font-size: 0.78rem; font-weight: 600; color: var(--accent-dark);">${escapeHtml(item.viName)}</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">$${unit.toFixed(2)} each</div>
+              </div>
+              <button type="button" class="remove-link-btn" onclick="removeCartItem('${item.uid}')">Remove</button>
+            </div>
+
+            ${customBlock}
+
+            <div class="pos-footer-bar">
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn" aria-label="Decrease quantity" onclick="adjustCartQty('${item.uid}', -1)">−</button>
+                <span style="font-size: 0.86rem; font-weight: 700; min-width: 18px; text-align: center;">${item.qty}</span>
+                <button type="button" class="qty-btn" aria-label="Increase quantity" onclick="adjustCartQty('${item.uid}', 1)">+</button>
+              </div>
+              <span style="font-size: 0.9rem; font-weight: 700; color: var(--text-primary);">$${(unit * item.qty).toFixed(2)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkCurrentOrder() {
+      const sc = getScenario();
+      const total = getOrderTotal();
+      const box = document.getElementById('orderFeedbackBox');
+      const tips = [];
+
+      sc.targetItems.forEach(req => {
+        const matches = state.cart.filter(c => c.itemId === req.itemId);
+        const currentQty = matches.reduce((sum, m) => sum + m.qty, 0);
+
+        if (currentQty < req.qty) {
+          tips.push(`Add ${req.qty - currentQty} ${req.name}.`);
+        } else if (currentQty > req.qty) {
+          tips.push(`Check quantity of ${req.name} (target: ${req.qty}).`);
+        }
+
+        if (matches.length > 0) {
+          const first = matches[0];
+          if (req.size && first.size !== req.size) tips.push(`Set ${req.name} size to ${req.size}.`);
+          if (req.milk && first.milk !== req.milk) tips.push(`Set ${req.name} milk to ${req.milk}.`);
+          if (req.sugar && first.sugar !== req.sugar) tips.push(`Set ${req.name} sugar to ${req.sugar}.`);
+          if (req.ice && first.ice !== req.ice) tips.push(`Set ${req.name} ice/temp to ${req.ice}.`);
+          if (req.extra && !first.extra) tips.push(`Add Extra yogurt to ${req.name}.`);
+        }
+      });
+
+      if (total > sc.budget) {
+        tips.push(`Total ($${total.toFixed(2)}) is over the $${sc.budget.toFixed(2)} budget.`);
+      }
+
+      box.classList.remove('hidden', 'is-success', 'is-hint');
+
+      if (tips.length === 0 && state.cart.length > 0) {
+        box.classList.add('is-success');
+        box.innerHTML = `
+          <div style="font-weight: 700;">Order matches "${escapeHtml(sc.title)}"!</div>
+          <div style="margin-top: 4px;">Total is $${total.toFixed(2)} (within the $${sc.budget.toFixed(2)} budget).</div>
+        `;
+      } else {
+        box.classList.add('is-hint');
+        const listItems = tips.length > 0
+          ? tips.map(t => `<li>${escapeHtml(t)}</li>`).join('')
+          : '<li>Add the requested items from the menu to begin.</li>';
+        box.innerHTML = `
+          <div style="font-weight: 700;">Order check — review these details together:</div>
+          <ul class="feedback-list">${listItems}</ul>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2400);
+    }
+
+    function handleSpeakKey(event, text, el) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        speakText(text, el);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeJsString(str) {
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // Initialize immediately on load
+    (function initApp() {
+      loadVoices();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+      renderScenarioGrid();
+      goToStep(1);
+    })();
+  </script>
+</body>
+</html>

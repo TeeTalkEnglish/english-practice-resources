@@ -1,0 +1,463 @@
+:root {
+  color-scheme: light;
+  --roleplay-teal: #24B7BD;
+  --roleplay-teal-dark: #168d93;
+  --roleplay-ink: #173f42;
+  --roleplay-muted: #526d70;
+  --roleplay-line: #dce8e7;
+  --roleplay-soft: #f3f9f8;
+  --roleplay-shadow: 0 8px 26px rgba(23, 63, 66, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.roleplay-library-page,
+body.roleplay-activity-page {
+  margin: 0;
+  background: #fff;
+  color: var(--roleplay-ink);
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.library-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--roleplay-line);
+}
+
+.library-brand,
+.library-course-link {
+  color: var(--roleplay-ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.library-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.library-brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--roleplay-teal);
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.library-course-link {
+  color: var(--roleplay-teal-dark);
+  font-size: 14px;
+}
+
+.roleplay-library {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.roleplay-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 24px;
+  color: var(--roleplay-muted);
+  font-size: 13px;
+}
+
+.roleplay-breadcrumbs a {
+  color: var(--roleplay-teal-dark);
+  text-underline-offset: 3px;
+}
+
+.library-hero {
+  padding: clamp(28px, 5vw, 52px);
+  border: 1px solid var(--roleplay-line);
+  border-top: 5px solid var(--roleplay-teal);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--roleplay-shadow);
+}
+
+.library-eyebrow {
+  margin: 0 0 10px;
+  color: var(--roleplay-teal-dark);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.library-hero h1,
+.activity-hero h1 {
+  margin: 0;
+  color: var(--roleplay-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 5vw, 54px);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.library-hero > p:last-child {
+  max-width: 720px;
+  margin: 16px 0 0;
+  color: var(--roleplay-muted);
+  font-size: 18px;
+}
+
+.scenario-section {
+  padding: 34px 0 24px;
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.scenario-card {
+  display: flex;
+  min-height: 270px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  border: 1px solid var(--roleplay-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(23, 63, 66, 0.05);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.scenario-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--roleplay-teal);
+  box-shadow: var(--roleplay-shadow);
+}
+
+.scenario-card:focus-visible,
+.roleplay-back:focus-visible,
+.library-course-link:focus-visible,
+.library-brand:focus-visible,
+.library-footer a:focus-visible {
+  outline: 3px solid rgba(36, 183, 189, 0.48);
+  outline-offset: 3px;
+}
+
+.scenario-emoji {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--roleplay-soft);
+  font-size: 29px;
+}
+
+.scenario-card h2 {
+  margin: 18px 0 7px;
+  color: var(--roleplay-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.scenario-card p {
+  margin: 0 0 20px;
+  color: var(--roleplay-muted);
+  font-size: 14px;
+}
+
+.scenario-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  color: var(--roleplay-teal-dark);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.scenario-action span {
+  font-size: 18px;
+  transition: transform 0.18s ease;
+}
+
+.scenario-card:hover .scenario-action span {
+  transform: translateX(4px);
+}
+
+.library-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+  border-top: 1px solid var(--roleplay-line);
+  color: var(--roleplay-muted);
+  font-size: 13px;
+}
+
+.library-footer p {
+  margin: 0;
+}
+
+.library-footer a {
+  color: var(--roleplay-teal-dark);
+  font-weight: 700;
+}
+
+.roleplay-main {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.roleplay-back {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 20px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--roleplay-teal);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.roleplay-back:hover {
+  transform: translateY(-1px);
+  background: var(--roleplay-teal-dark);
+  box-shadow: 0 5px 14px rgba(23, 63, 66, 0.16);
+}
+
+.activity-hero {
+  margin-bottom: 22px;
+  padding: clamp(24px, 4vw, 40px);
+  border: 1px solid var(--roleplay-line);
+  border-top: 5px solid var(--roleplay-teal);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--roleplay-shadow);
+}
+
+.activity-hero .library-eyebrow {
+  margin-bottom: 8px;
+}
+
+.activity-hero > p:last-child {
+  margin: 13px 0 0;
+  color: var(--roleplay-muted);
+}
+
+.activity-panel {
+  margin: 20px 0;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--roleplay-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(23, 63, 66, 0.045);
+}
+
+.activity-panel h2 {
+  margin: 0 0 16px;
+  color: var(--roleplay-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  line-height: 1.25;
+}
+
+.activity-panel > p {
+  margin: -7px 0 18px;
+  color: var(--roleplay-muted);
+}
+
+.role-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.role-card {
+  padding: 17px;
+  border-radius: 14px;
+  background: var(--roleplay-soft);
+}
+
+.role-card h3 {
+  margin: 0 0 5px;
+  color: var(--roleplay-teal-dark);
+  font-size: 15px;
+}
+
+.role-card p {
+  margin: 0;
+  color: var(--roleplay-muted);
+  font-size: 14px;
+}
+
+.dialogue-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 17px;
+}
+
+.dialogue-toggle {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--roleplay-teal);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.dialogue-toggle:hover {
+  transform: translateY(-1px);
+  background: var(--roleplay-teal-dark);
+}
+
+.dialogue-toggle:focus-visible {
+  outline: 3px solid rgba(36, 183, 189, 0.48);
+  outline-offset: 3px;
+}
+
+.practice-status {
+  margin: 0;
+  color: var(--roleplay-muted);
+  font-size: 13px;
+}
+
+.dialogue-list,
+.prompt-list,
+.phrase-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dialogue-list {
+  display: grid;
+  gap: 10px;
+}
+
+.dialogue-list li {
+  padding: 13px 16px;
+  border-left: 3px solid var(--roleplay-teal);
+  border-radius: 0 12px 12px 0;
+  background: var(--roleplay-soft);
+}
+
+.dialogue-list strong {
+  color: var(--roleplay-teal-dark);
+}
+
+.prompt-list,
+.phrase-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.prompt-list li,
+.phrase-list li {
+  padding: 13px 15px;
+  border: 1px solid var(--roleplay-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.prompt-list li::before {
+  content: "Try: ";
+  color: var(--roleplay-teal-dark);
+  font-weight: 800;
+}
+
+.phrase-list li {
+  color: var(--roleplay-ink);
+  font-weight: 700;
+}
+
+.activity-footer {
+  padding: 16px 0 34px;
+  color: var(--roleplay-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .scenario-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .library-header {
+    padding: 15px 18px;
+  }
+
+  .roleplay-library,
+  .roleplay-main {
+    padding: 18px;
+  }
+
+  .scenario-grid,
+  .role-pair,
+  .prompt-list,
+  .phrase-list {
+    grid-template-columns: 1fr;
+  }
+
+  .scenario-card {
+    min-height: 0;
+  }
+
+  .library-hero > p:last-child {
+    font-size: 16px;
+  }
+
+  .library-footer {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

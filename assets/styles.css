@@ -376,3 +376,37 @@ h1 em { color: var(--yellow); font-style: normal; }
   .game-actions { align-items: stretch; flex-direction: column; }
   .game-actions .cafe-button { width: 100%; }
 }
+.easy-activity-card[hidden], .easy-activity-card [hidden] { display: none !important; }
+.easy-activity-card { max-width: 680px; }
+.easy-activity-count { margin: 0 0 10px; color: var(--coral); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.easy-activity-card > h3 { margin: 0 0 8px; color: var(--teal-dark); font: 28px/1.2 var(--serif); }
+.easy-activity-card > .button { min-height: 48px; margin: 12px 8px 0 0; }
+.easy-secondary-button { color: var(--teal-dark); background: var(--paper-deep); }
+.easy-activity-card .button:disabled { cursor: default; opacity: .55; }
+.easy-picture-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; margin-top: 20px; }
+.easy-picture-option { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 140px; padding: 16px; border: 2px solid var(--line); color: var(--ink); background: var(--paper); cursor: pointer; }
+.easy-picture-option:hover { border-color: var(--teal); }
+.easy-picture-option:focus-visible, .easy-roleplay-answer:focus-visible, .easy-roleplay-listen:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+.easy-picture-option.correct, .easy-roleplay-answer.correct { border-color: var(--teal); background: #dff5e7; }
+.easy-picture-option.incorrect, .easy-roleplay-answer.incorrect { border-color: var(--coral); background: #fbe6df; }
+.easy-picture-icon { font-size: 44px; line-height: 1; }
+.easy-picture-label { font-weight: 800; text-align: center; }
+.easy-owner-line { margin-bottom: 20px; padding: 18px; border-left: 4px solid var(--yellow); background: var(--paper); }
+.easy-owner-line > strong { color: var(--teal-dark); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.easy-owner-line > p:not(.translation-line) { margin: 8px 0 0; font: 22px/1.4 var(--serif); }
+.easy-owner-line .button { min-height: 42px; margin-top: 12px; }
+.easy-owner-line .audio-feedback { margin-bottom: 0; }
+.easy-roleplay-choices { display: grid; gap: 10px; }
+.easy-roleplay-choice { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 8px; }
+.easy-roleplay-answer { display: grid; justify-items: start; align-content: center; min-height: 72px; padding: 12px 16px; border: 2px solid var(--line); color: var(--ink); background: var(--paper); cursor: pointer; text-align: left; }
+.easy-roleplay-answer > span:first-child { font-size: 17px; font-weight: 800; }
+.easy-roleplay-answer .translation-line { display: block; }
+.easy-roleplay-answer:disabled { cursor: default; }
+.easy-roleplay-listen { min-width: 76px; border: 1px solid var(--line); color: var(--teal-dark); background: var(--white); cursor: pointer; font-size: 12px; font-weight: 800; }
+.easy-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.easy-roleplay-complete { margin: 14px 0 0; color: var(--teal-dark); font-weight: 800; }
+@media (max-width: 480px) {
+  .easy-roleplay-choice { grid-template-columns: minmax(0, 1fr) 64px; }
+  .easy-roleplay-answer { padding: 10px 12px; }
+  .easy-activity-card > .button { width: 100%; margin-right: 0; }
+}

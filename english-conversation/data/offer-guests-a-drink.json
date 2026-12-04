@@ -1,355 +1,162 @@
 {
   "id": "english-conversation-beginner-01",
-  "title": "Offer Guests a Drink",
-  "category": "BEGINNER · CEFR INTRO",
-  "duration": "15–20 minutes",
-  "summary": "Learn friendly ways to offer a guest a drink, accept or decline politely, and talk about simple drink preferences.",
+  "title": "Welcome a Guest",
+  "category": "EASY LEVEL · DUOLINGO PART 1 · DOOR 1",
+  "duration": "Self-paced",
+  "summary": "Learn six simple phrases to welcome a guest, offer a drink, and say goodbye.",
   "course": {
     "title": "English Conversation & Small Talk",
     "href": "index.html"
   },
   "objectives": [
-    "Offer a drink with “Would you like…?”",
-    "Accept or decline an offer politely.",
-    "Ask about simple preferences such as milk or sugar."
+    "Recognize and understand six key phrases.",
+    "Listen to each phrase and repeat it aloud.",
+    "Recognize coffee, tea, and water.",
+    "Take part in a simple guided conversation."
   ],
   "introduction": {
-    "heading": "Make a guest feel welcome.",
+    "heading": "Welcome a guest.",
     "paragraphs": [
-      "A warm offer is an easy way to begin a conversation when someone visits. You can offer tea, coffee, water, or another drink.",
-      "This lesson includes Vietnamese meanings and simple pronunciation guidance. Listen, repeat, and then try the short role-play."
+      "Practise six short phrases for welcoming a guest and offering a drink.",
+      "Listen, repeat, and choose a response when you are ready. There is no timer."
     ]
   },
   "sections": [
     {
-      "id": "vocabulary",
-      "label": "Vocabulary",
-      "title": "Useful words for offering a drink",
-      "type": "vocabulary",
-      "description": "Say each word aloud. The pronunciation guide is an American English approximation.",
+      "id": "listen-repeat",
+      "label": "Listen and Repeat",
+      "title": "Listen and repeat the phrases",
+      "type": "listenRepeat",
+      "description": "Listen as often as you like. Repeat each phrase aloud, then continue when you are ready.",
       "items": [
+        { "phrase": "Come in!", "meaningVi": "Mời vào!" },
+        { "phrase": "Coffee or tea?", "meaningVi": "Cà phê hay trà?" },
+        { "phrase": "Water, please.", "meaningVi": "Cho tôi xin nước." },
+        { "phrase": "Please have some water.", "meaningVi": "Mời bạn uống chút nước." },
+        { "phrase": "Thank you!", "meaningVi": "Cảm ơn!" },
+        { "phrase": "Goodbye!", "meaningVi": "Tạm biệt!" }
+      ]
+    },
+    {
+      "id": "listen-choose",
+      "label": "Listen and Choose",
+      "title": "Listen and choose a picture",
+      "type": "listenChoose",
+      "description": "Listen to the phrase, then choose the picture that matches. You can replay the audio at any time.",
+      "questions": [
         {
-          "term": "guest",
-          "meaningVi": "khách",
-          "pronunciation": "/ɡɛst/",
-          "definition": "A person you welcome into your home or to an event.",
-          "example": "We have a guest this afternoon.",
-          "exampleVi": "Chiều nay chúng ta có khách."
+          "phrase": "Come in!",
+          "meaningVi": "Mời vào!",
+          "options": [
+            { "label": "Come in!", "picture": "🚪", "correct": true, "feedback": "Correct! The shop owner welcomes the guest inside." },
+            { "label": "Thank you!", "picture": "🙏", "correct": false, "feedback": "Listen again. The shop owner is welcoming the guest inside." },
+            { "label": "Goodbye!", "picture": "👋", "correct": false, "feedback": "Listen again. The shop owner is welcoming the guest inside." }
+          ]
         },
         {
-          "term": "drink",
-          "meaningVi": "đồ uống",
-          "pronunciation": "/drɪŋk/",
-          "definition": "A liquid that you can have, such as water, tea, or coffee.",
-          "example": "Would you like a drink?",
-          "exampleVi": "Bạn có muốn uống gì không?"
+          "phrase": "Coffee or tea?",
+          "meaningVi": "Cà phê hay trà?",
+          "options": [
+            { "label": "Coffee", "picture": "☕", "correct": true, "feedback": "Correct! Coffee is one of the drinks offered." },
+            { "label": "Tea", "picture": "🍵", "correct": true, "feedback": "Correct! Tea is one of the drinks offered." },
+            { "label": "Water", "picture": "💧", "correct": false, "feedback": "Listen again. The owner asks about coffee or tea." }
+          ]
         },
         {
-          "term": "tea",
-          "meaningVi": "trà",
-          "pronunciation": "/tiː/",
-          "definition": "A hot or cold drink made by soaking tea leaves in water.",
-          "example": "I usually drink tea in the evening.",
-          "exampleVi": "Tôi thường uống trà vào buổi tối."
+          "phrase": "Water, please.",
+          "meaningVi": "Cho tôi xin nước.",
+          "options": [
+            { "label": "Water", "picture": "💧", "correct": true, "feedback": "Correct! The guest asks for water." },
+            { "label": "Coffee", "picture": "☕", "correct": false, "feedback": "Listen again. The guest asks for water." },
+            { "label": "Tea", "picture": "🍵", "correct": false, "feedback": "Listen again. The guest asks for water." }
+          ]
         },
         {
-          "term": "coffee",
-          "meaningVi": "cà phê",
-          "pronunciation": "/ˈkɔːfi/",
-          "definition": "A popular drink made from roasted coffee beans.",
-          "example": "Would you prefer tea or coffee?",
-          "exampleVi": "Bạn thích trà hay cà phê hơn?"
+          "phrase": "Please have some water.",
+          "meaningVi": "Mời bạn uống chút nước.",
+          "options": [
+            { "label": "Water", "picture": "🥛", "correct": true, "feedback": "Correct! The shop owner offers the guest water." },
+            { "label": "Coffee", "picture": "☕", "correct": false, "feedback": "Listen again. The shop owner offers water." },
+            { "label": "Tea", "picture": "🍵", "correct": false, "feedback": "Listen again. The shop owner offers water." }
+          ]
         },
         {
-          "term": "sugar",
-          "meaningVi": "đường",
-          "pronunciation": "/ˈʃʊɡər/",
-          "definition": "A sweet ingredient that people sometimes add to a drink.",
-          "example": "I take my tea with no sugar.",
-          "exampleVi": "Tôi uống trà không đường."
+          "phrase": "Thank you!",
+          "meaningVi": "Cảm ơn!",
+          "options": [
+            { "label": "Thank you!", "picture": "🙏", "correct": true, "feedback": "Correct! This picture shows a thank-you gesture." },
+            { "label": "Goodbye!", "picture": "👋", "correct": false, "feedback": "Listen again. The guest is saying thank you." },
+            { "label": "Water", "picture": "💧", "correct": false, "feedback": "Listen again. The guest is saying thank you." }
+          ]
+        },
+        {
+          "phrase": "Goodbye!",
+          "meaningVi": "Tạm biệt!",
+          "options": [
+            { "label": "Goodbye!", "picture": "👋", "correct": true, "feedback": "Correct! The guest is saying goodbye." },
+            { "label": "Come in!", "picture": "🚪", "correct": false, "feedback": "Listen again. The guest is leaving." },
+            { "label": "Thank you!", "picture": "🙏", "correct": false, "feedback": "Listen again. The guest is saying goodbye." }
+          ]
         }
       ]
     },
     {
-      "id": "expressions",
-      "label": "Expressions",
-      "title": "Friendly everyday offers",
-      "type": "expressions",
-      "items": [
-        {
-          "expression": "Would you like some tea?",
-          "meaning": "A polite way to offer tea.",
-          "meaningVi": "Bạn có muốn uống một chút trà không?",
-          "context": "Use this when you offer a guest a drink.",
-          "tone": "Warm and polite"
-        },
-        {
-          "expression": "Would you like anything to drink?",
-          "meaning": "A general offer when the guest can choose.",
-          "meaningVi": "Bạn có muốn uống gì không?",
-          "context": "Use this before you know what the person prefers.",
-          "tone": "Friendly and considerate"
-        },
-        {
-          "expression": "Yes, please. That sounds lovely.",
-          "meaning": "A friendly way to accept an offer.",
-          "meaningVi": "Vâng, làm ơn. Nghe thật tuyệt.",
-          "context": "Say this when you would like the drink.",
-          "tone": "Warm and appreciative"
-        },
-        {
-          "expression": "No, thank you. I'm fine for now.",
-          "meaning": "A polite way to decline an offer.",
-          "meaningVi": "Không, cảm ơn. Hiện tại tôi ổn.",
-          "context": "Use this when you do not want a drink.",
-          "tone": "Polite and relaxed"
-        }
-      ]
-    },
-    {
-      "id": "pronunciation",
-      "label": "Pronunciation",
-      "title": "Hear the connected sounds",
-      "type": "pronunciation",
-      "description": "The play buttons use your browser's American English speech voice when one is available.",
-      "items": [
-        {
-          "phrase": "Would you like some tea?",
-          "phonetic": "/wʊdʒə laɪk səm tiː/",
-          "guide": "In relaxed American speech, “would you” often connects and sounds like “wouldja.” Keep the main stress on LIKE and TEA.",
-          "meaningVi": "Bạn có muốn uống một chút trà không?"
-        },
-        {
-          "phrase": "Would you like anything to drink?",
-          "phonetic": "/wʊdʒə laɪk ˈɛniˌθɪŋ tə drɪŋk/",
-          "guide": "Say “to” lightly, like “tuh.” Let the pitch rise gently at the end of this polite question.",
-          "meaningVi": "Bạn có muốn uống gì không?"
-        },
-        {
-          "phrase": "No, thank you. I'm fine for now.",
-          "phonetic": "/noʊ, ˈθæŋk juː. aɪm faɪn fər naʊ/",
-          "guide": "Link “thank you” smoothly, and keep the refusal friendly rather than abrupt.",
-          "meaningVi": "Không, cảm ơn. Hiện tại tôi ổn."
-        }
-      ]
-    },
-    {
-      "id": "grammar",
-      "label": "Grammar",
-      "title": "Make a polite offer with “Would you like…?”",
-      "type": "grammar",
-      "rule": "Use “Would you like + a / some + drink?” to offer a drink politely. Use “a” before one countable drink and “some” before an uncountable drink.",
-      "structure": "Would you like + a / some + drink?",
-      "examples": [
-        {
-          "english": "Would you like a coffee?",
-          "vietnamese": "Bạn có muốn một ly cà phê không?"
-        },
-        {
-          "english": "Would you like some water?",
-          "vietnamese": "Bạn có muốn một chút nước không?"
-        },
-        {
-          "english": "Would you like anything to drink?",
-          "vietnamese": "Bạn có muốn uống gì không?"
-        }
-      ],
-      "note": "To accept, say “Yes, please.” To decline, say “No, thank you.” Adding a short friendly phrase makes either response sound natural."
-    },
-    {
-      "id": "conversation",
-      "label": "Conversation",
-      "title": "A guest arrives",
-      "type": "dialogue",
+      "id": "guided-conversation",
+      "label": "Complete the Conversation",
+      "title": "Complete the conversation",
+      "type": "guidedRoleplay",
+      "description": "Choose the guest's response, listen again whenever you like, and repeat the response aloud.",
+      "teacher": "Teacher · Shop owner",
+      "student": "Student · Guest",
       "turns": [
         {
-          "speaker": "Maya",
-          "line": "Hi, Daniel. Come on in!"
+          "teacherPhrase": "Come in!",
+          "teacherMeaningVi": "Mời vào!",
+          "answers": [
+            { "phrase": "Thank you!", "meaningVi": "Cảm ơn!", "correct": true },
+            { "phrase": "Goodbye!", "meaningVi": "Tạm biệt!", "correct": false },
+            { "phrase": "Water, please.", "meaningVi": "Cho tôi xin nước.", "correct": false }
+          ]
         },
         {
-          "speaker": "Daniel",
-          "line": "Thanks for having me."
+          "teacherPhrase": "Coffee or tea?",
+          "teacherMeaningVi": "Cà phê hay trà?",
+          "answers": [
+            { "phrase": "Water, please.", "meaningVi": "Cho tôi xin nước.", "correct": true },
+            { "phrase": "Thank you!", "meaningVi": "Cảm ơn!", "correct": false },
+            { "phrase": "Goodbye!", "meaningVi": "Tạm biệt!", "correct": false }
+          ]
         },
         {
-          "speaker": "Maya",
-          "line": "Would you like anything to drink?"
+          "teacherPhrase": "Please have some water.",
+          "teacherMeaningVi": "Mời bạn uống chút nước.",
+          "answers": [
+            { "phrase": "Thank you!", "meaningVi": "Cảm ơn!", "correct": true },
+            { "phrase": "Water, please.", "meaningVi": "Cho tôi xin nước.", "correct": false },
+            { "phrase": "Goodbye!", "meaningVi": "Tạm biệt!", "correct": false }
+          ]
         },
         {
-          "speaker": "Daniel",
-          "line": "Yes, please. Could I have some tea?"
-        },
-        {
-          "speaker": "Maya",
-          "line": "Of course. Do you take milk or sugar?"
-        },
-        {
-          "speaker": "Daniel",
-          "line": "A little milk, but no sugar, thanks."
-        },
-        {
-          "speaker": "Maya",
-          "line": "Coming right up."
-        }
-      ],
-      "questions": [
-        {
-          "question": "What does Daniel ask for?",
-          "answer": "He asks for some tea."
-        },
-        {
-          "question": "How does Daniel take his tea?",
-          "answer": "He likes a little milk and no sugar."
-        }
-      ]
-    },
-    {
-      "id": "listening",
-      "label": "Listening",
-      "title": "Listen for the drink and preference",
-      "type": "listening",
-      "instruction": "Listen once without reading the transcript. Then answer both questions. Replay the audio if you need to.",
-      "audioText": "Welcome, Jordan. Would you like some coffee? Thanks, but I'd prefer tea, please. Sure. Would you like milk? Just a little, please. No sugar? No, thanks.",
-      "questions": [
-        {
-          "question": "Which drink does Jordan choose?",
-          "options": [
-            { "text": "Coffee", "feedback": "Jordan chooses a different drink." },
-            { "text": "Tea", "feedback": "Jordan says, “I'd prefer tea, please.”" },
-            { "text": "Water", "feedback": "Water is not mentioned as Jordan's choice." }
-          ],
-          "correctIndex": 1,
-          "hint": "Listen for the sentence after the coffee offer."
-        },
-        {
-          "question": "Does Jordan want sugar?",
-          "options": [
-            { "text": "Yes, two spoons", "feedback": "Jordan says no to sugar." },
-            { "text": "No", "feedback": "Jordan replies, “No, thanks.”" },
-            { "text": "Jordan doesn't answer", "feedback": "Jordan clearly answers the question." }
-          ],
-          "correctIndex": 1,
-          "hint": "Listen to the final two turns."
-        }
-      ]
-    },
-    {
-      "id": "practice",
-      "label": "Practice",
-      "title": "Check what you understood",
-      "type": "multipleChoice",
-      "items": [
-        {
-          "question": "Which is a polite way to offer a guest a drink?",
-          "options": [
-            { "text": "Would you like anything to drink?", "feedback": "This is a friendly, polite offer." },
-            { "text": "You drink tea now.", "feedback": "This sounds like an instruction, not an offer." },
-            { "text": "Drink something.", "feedback": "This sounds too direct for a friendly offer." }
-          ],
-          "correctIndex": 0
-        },
-        {
-          "question": "Your guest says, “Would you like some coffee?” You want to accept. What can you say?",
-          "options": [
-            { "text": "Yes, please. Thank you.", "feedback": "This is a natural, polite way to accept." },
-            { "text": "No, I am coffee.", "feedback": "This does not clearly accept the offer." },
-            { "text": "You must give me coffee.", "feedback": "This sounds demanding rather than polite." }
-          ],
-          "correctIndex": 0
-        }
-      ]
-    },
-    {
-      "id": "matching",
-      "label": "Matching",
-      "title": "Match each response to its meaning",
-      "type": "matching",
-      "options": [
-        { "value": "accept", "text": "Accept the offer politely" },
-        { "value": "decline", "text": "Decline the offer politely" },
-        { "value": "offer", "text": "Offer a drink" }
-      ],
-      "pairs": [
-        { "prompt": "Would you like some tea?", "answer": "offer" },
-        { "prompt": "Yes, please. That sounds lovely.", "answer": "accept" },
-        { "prompt": "No, thank you. I'm fine for now.", "answer": "decline" }
-      ]
-    },
-    {
-      "id": "fill-in-the-blank",
-      "label": "Fill in the blanks",
-      "title": "Complete the polite offer",
-      "type": "fillBlank",
-      "items": [
-        {
-          "sentence": "Would you ___ some tea?",
-          "answers": ["like"],
-          "explanation": "Use “Would you like…?” to make a polite offer."
-        }
-      ]
-    },
-    {
-      "id": "sentence-order",
-      "label": "Sentence ordering",
-      "title": "Put the words in order",
-      "type": "ordering",
-      "instruction": "Arrange the words to make a friendly offer.",
-      "words": ["some", "Would", "tea?", "you", "like"],
-      "answer": ["Would", "you", "like", "some", "tea?"]
-    },
-    {
-      "id": "speaking",
-      "label": "Speaking",
-      "title": "Speak and role-play",
-      "type": "speaking",
-      "items": [
-        {
-          "question": "You are welcoming a friend. Offer them tea, coffee, or water.",
-          "sampleAnswer": "Would you like some tea or coffee?",
-          "followUp": "Say the offer aloud, then change the drink."
-        },
-        {
-          "question": "Your friend accepts tea. Ask whether they want milk or sugar.",
-          "sampleAnswer": "Would you like milk or sugar with your tea?",
-          "followUp": "Role-play both people. Accept the offer, then ask a follow-up question."
-        }
-      ]
-    },
-    {
-      "id": "review",
-      "label": "Review",
-      "title": "Remember the key phrases",
-      "type": "review",
-      "items": [
-        {
-          "question": "How do you politely offer a guest a drink?",
-          "answer": "Would you like anything to drink?"
-        },
-        {
-          "question": "How can you politely accept a drink?",
-          "answer": "Yes, please. That sounds lovely."
-        },
-        {
-          "question": "How can you politely say you don't want a drink?",
-          "answer": "No, thank you. I'm fine for now."
+          "teacherPhrase": "Goodbye!",
+          "teacherMeaningVi": "Tạm biệt!",
+          "answers": [
+            { "phrase": "Goodbye!", "meaningVi": "Tạm biệt!", "correct": true },
+            { "phrase": "Thank you!", "meaningVi": "Cảm ơn!", "correct": false },
+            { "phrase": "Come in!", "meaningVi": "Mời vào!", "correct": false }
+          ]
         }
       ]
     }
   ],
-  "homework": {
-    "prompt": "Write a four-line conversation welcoming a guest and offering them a drink.",
-    "steps": [
-      "Include one polite offer with “Would you like…?”",
-      "Accept or decline the offer politely.",
-      "Ask or answer a question about milk or sugar."
-    ]
-  },
   "navigation": {
     "previous": {
       "title": "Beginner — CEFR Intro",
       "href": "beginner/index.html"
     },
     "next": {
-      "title": "Lesson 2: Talk About Your Background"
+      "label": "Next Level",
+      "title": "Coffee Shop Roleplay",
+      "href": "roleplays/coffee-shop/index.html"
     }
   }
 }

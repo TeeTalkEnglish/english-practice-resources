@@ -451,6 +451,207 @@
     return list;
   };
 
+  const renderListenRepeat = (section) => {
+    const card = element('article', 'lesson-content-card easy-activity-card');
+    const phrase = element('h3');
+    const meaning = element('p', 'translation-line');
+    const count = element('p', 'easy-activity-count');
+    const feedback = element('p', 'audio-feedback');
+    feedback.setAttribute('aria-live', 'polite');
+    const listen = element('button', 'button button-primary', 'Listen');
+    const repeat = element('button', 'button easy-secondary-button', 'Repeat aloud');
+    const next = element('button', 'button easy-secondary-button', 'Next phrase');
+    const renderPhrase = () => {
+      const item = section.items[index];
+      phrase.textContent = item.phrase;
+      meaning.textContent = item.meaningVi;
+      count.textContent = `Phrase ${index + 1} of ${section.items.length}`;
+      feedback.textContent = '';
+      next.textContent = index === section.items.length - 1 ? 'Start again' : 'Next phrase';
+    };
+    let index = 0;
+    listen.type = repeat.type = next.type = 'button';
+    listen.addEventListener('click', () => speakText(section.items[index].phrase, feedback));
+    repeat.addEventListener('click', () => {
+      feedback.textContent = `Your turn — say “${section.items[index].phrase}” aloud.`;
+    });
+    next.addEventListener('click', () => {
+      index = (index + 1) % section.items.length;
+      renderPhrase();
+    });
+    renderPhrase();
+    card.append(count, phrase, meaning, listen, repeat, next, feedback);
+    return card;
+  };
+
+  const renderListenChoose = (section) => {
+    const card = element('article', 'lesson-content-card easy-activity-card');
+    const count = element('p', 'easy-activity-count');
+    const prompt = element('h3');
+    const meaning = element('p', 'translation-line');
+    const listen = element('button', 'button button-primary', 'Listen to the phrase');
+    const audioFeedback = element('p', 'audio-feedback');
+    audioFeedback.setAttribute('aria-live', 'polite');
+    const options = element('div', 'easy-picture-options');
+    const feedback = element('p', 'quiz-feedback');
+    feedback.setAttribute('aria-live', 'polite');
+    const next = element('button', 'button easy-secondary-button', 'Next phrase');
+    let index = 0;
+    const renderQuestion = () => {
+      const question = section.questions[index];
+      count.textContent = `Picture ${index + 1} of ${section.questions.length}`;
+      prompt.textContent = question.phrase;
+      meaning.textContent = question.meaningVi;
+      audioFeedback.textContent = '';
+      feedback.textContent = '';
+      feedback.className = 'quiz-feedback';
+      options.replaceChildren();
+      question.options.forEach((option) => {
+        const choice = element('button', 'easy-picture-option');
+        choice.type = 'button';
+        choice.setAttribute('aria-pressed', 'false');
+        const picture = element('span', 'easy-picture-icon', option.picture);
+        picture.setAttribute('aria-hidden', 'true');
+        choice.append(picture, element('span', 'easy-picture-label', option.label));
+        choice.addEventListener('click', () => {
+          options.querySelectorAll('button').forEach((button) => {
+            button.classList.remove('correct', 'incorrect');
+            button.setAttribute('aria-pressed', 'false');
+          });
+          choice.classList.add(option.correct ? 'correct' : 'incorrect');
+          choice.setAttribute('aria-pressed', 'true');
+          feedback.textContent = option.feedback;
+          feedback.classList.add(option.correct ? 'success' : 'error');
+        });
+        options.append(choice);
+      });
+      next.textContent = index === section.questions.length - 1 ? 'Start again' : 'Next phrase';
+    };
+    listen.type = next.type = 'button';
+    listen.addEventListener('click', () => speakText(section.questions[index].phrase, audioFeedback));
+    next.addEventListener('click', () => {
+      index = (index + 1) % section.questions.length;
+      renderQuestion();
+    });
+    renderQuestion();
+    card.append(count, prompt, meaning, listen, audioFeedback, options, feedback, next);
+    return card;
+  };
+
+  const renderGuidedRoleplay = (section) => {
+    const card = element('article', 'lesson-content-card easy-activity-card easy-roleplay-card');
+    const count = element('p', 'easy-activity-count');
+    const ownerLine = element('div', 'easy-owner-line');
+    const ownerLabel = element('strong', '', section.teacher);
+    const ownerPhrase = element('p');
+    const ownerMeaning = element('p', 'translation-line');
+    const ownerListen = element('button', 'button easy-secondary-button', 'Listen to shop owner');
+    const ownerFeedback = element('p', 'audio-feedback');
+    ownerFeedback.setAttribute('aria-live', 'polite');
+    ownerLine.append(ownerLabel, ownerPhrase, ownerMeaning, ownerListen, ownerFeedback);
+    const guestLabel = element('h3', '', `${section.student}: choose a response`);
+    const choices = element('div', 'easy-roleplay-choices');
+    const feedback = element('p', 'quiz-feedback');
+    feedback.setAttribute('aria-live', 'polite');
+    const repeat = element('button', 'button button-primary', 'Repeat aloud');
+    const next = element('button', 'button easy-secondary-button', 'Next turn');
+    const completion = element('p', 'easy-roleplay-complete');
+    completion.setAttribute('role', 'status');
+    let index = 0;
+    let currentAnswer = null;
+    let completed = false;
+    const renderTurn = () => {
+      const turn = section.turns[index];
+      currentAnswer = null;
+      count.textContent = `Conversation ${index + 1} of ${section.turns.length}`;
+      ownerPhrase.textContent = turn.teacherPhrase;
+      ownerMeaning.textContent = turn.teacherMeaningVi;
+      ownerFeedback.textContent = '';
+      guestLabel.textContent = `${section.student}: choose a response`;
+      feedback.textContent = '';
+      feedback.className = 'quiz-feedback';
+      completion.textContent = '';
+      repeat.disabled = true;
+      next.disabled = true;
+      next.textContent = index === section.turns.length - 1 ? 'Finish conversation' : 'Next turn';
+      choices.replaceChildren();
+      turn.answers.forEach((answer) => {
+        const row = element('div', 'easy-roleplay-choice');
+        const choose = element('button', 'easy-roleplay-answer');
+        choose.type = 'button';
+        choose.append(element('span', '', answer.phrase), element('span', 'translation-line', answer.meaningVi));
+        const listen = element('button', 'easy-roleplay-listen', `Listen`);
+        listen.type = 'button';
+        listen.setAttribute('aria-label', `Listen to ${answer.phrase}`);
+        const audioFeedback = element('span', 'easy-visually-hidden');
+        audioFeedback.setAttribute('aria-live', 'polite');
+        choose.addEventListener('click', () => {
+          feedback.className = 'quiz-feedback';
+          row.parentElement.querySelectorAll('.easy-roleplay-answer').forEach((button) => {
+            button.classList.remove('correct', 'incorrect');
+            button.disabled = false;
+          });
+          choose.classList.add(answer.correct ? 'correct' : 'incorrect');
+          feedback.textContent = answer.correct
+            ? 'Correct! Now repeat the guest’s response aloud.'
+            : 'Try again. Listen to the shop owner and choose a response.';
+          feedback.classList.add(answer.correct ? 'success' : 'error');
+          if (answer.correct) {
+            currentAnswer = answer;
+            row.parentElement.querySelectorAll('.easy-roleplay-answer').forEach((button) => {
+              button.disabled = true;
+            });
+            repeat.disabled = false;
+          } else {
+            currentAnswer = null;
+            repeat.disabled = true;
+            next.disabled = true;
+          }
+        });
+        listen.addEventListener('click', () => speakText(answer.phrase, audioFeedback));
+        row.append(choose, listen, audioFeedback);
+        choices.append(row);
+      });
+    };
+    ownerListen.type = repeat.type = next.type = 'button';
+    ownerListen.addEventListener('click', () => speakText(section.turns[index].teacherPhrase, ownerFeedback));
+    repeat.addEventListener('click', () => {
+      if (!currentAnswer) return;
+      feedback.textContent = `Your turn — say “${currentAnswer.phrase}” aloud.`;
+      feedback.className = 'quiz-feedback';
+      next.disabled = false;
+    });
+    next.addEventListener('click', () => {
+      if (completed) {
+        index = 0;
+        completed = false;
+        ownerLine.hidden = false;
+        guestLabel.hidden = false;
+        repeat.hidden = false;
+        renderTurn();
+        return;
+      }
+      if (index === section.turns.length - 1) {
+        count.textContent = 'Conversation complete';
+        ownerLine.hidden = true;
+        guestLabel.hidden = true;
+        choices.replaceChildren();
+        feedback.textContent = '';
+        repeat.hidden = true;
+        next.textContent = 'Start again';
+        next.disabled = false;
+        completed = true;
+        completion.textContent = 'Great job! You finished the conversation.';
+        return;
+      }
+      index += 1;
+      renderTurn();
+    });
+    renderTurn();
+    card.append(count, ownerLine, guestLabel, choices, feedback, repeat, next, completion);
+    return card;
+  };
+
   const renderReview = (section) => {
     const list = element('div', 'lesson-stack');
     section.items.forEach((item, index) => {
@@ -472,6 +673,9 @@
     listening: renderListening,
     fillBlank: renderFillBlank,
     speaking: renderSpeaking,
+    listenRepeat: renderListenRepeat,
+    listenChoose: renderListenChoose,
+    guidedRoleplay: renderGuidedRoleplay,
     review: renderReview
   };
 
@@ -517,6 +721,7 @@
     const panel = element('div', 'lesson-progress');
     const score = element('p', '', '');
     score.id = 'lesson-score';
+    score.hidden = quizState.total === 0;
     const savedScore = progress.scores[data.id];
     score.textContent = savedScore
       ? `Saved quiz score: ${savedScore.correct} / ${savedScore.total}`
@@ -560,7 +765,7 @@
     if (next && next.href) {
       const link = element('a', 'pagination-link next-link');
       link.href = next.href;
-      link.append(element('span', 'pagination-label', 'Next Lesson'), element('strong', '', next.title));
+      link.append(element('span', 'pagination-label', next.label || 'Next Lesson'), element('strong', '', next.title));
       section.append(link);
     } else {
       const unavailable = element('div', 'pagination-link next-link next-unavailable');

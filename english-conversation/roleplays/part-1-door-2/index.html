@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose a beginner-guided or original interactive café ordering roleplay.">
+  <title>Part 1 · Door 2 — At the Coffee Shop | TeeTalkEnglish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../roleplay.css">
+  <link rel="stylesheet" href="door2.css">
+  <script src="game-data.js" defer></script>
+  <script src="door2.js" defer></script>
+</head>
+<body class="door2-page">
+  <header class="door2-header">
+    <a class="door2-brand" href="../../../index.html" aria-label="TeeTalkEnglish home">
+      <span class="door2-brand-mark">T</span>
+      <span>TeeTalk<span>English</span></span>
+    </a>
+    <a class="door2-course-link" href="../index.html">Roleplay Practice</a>
+  </header>
+
+  <main class="door2-main">
+    <nav class="door2-breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../../index.html">Home</a><span aria-hidden="true">›</span>
+      <a href="../index.html">Roleplay Practice</a><span aria-hidden="true">›</span>
+      <span aria-current="page">Part 1 · Door 2</span>
+    </nav>
+
+    <section class="door2-hero" aria-labelledby="door2-title">
+      <p class="door2-eyebrow">PART 1 <span aria-hidden="true">·</span> DOOR 2</p>
+      <h1 id="door2-title">At the Coffee Shop</h1>
+      <p>Practise a two-player coffee shop conversation. One student is the customer; the other listens and takes the order.</p>
+      <div class="door2-objective">
+        <span aria-hidden="true">☕</span>
+        <p><strong>Your café mission</strong> Take turns speaking English, listening carefully, and recording the customer's order.</p>
+      </div>
+    </section>
+
+    <section class="game-picker" id="game-picker" aria-labelledby="game-picker-title">
+      <div class="door2-section-heading">
+        <p class="door2-eyebrow">CHOOSE YOUR GAME</p>
+        <h2 id="game-picker-title">How would you like to practise?</h2>
+      </div>
+      <div class="door2-game-grid">
+        <article class="door2-game-card">
+          <span class="door2-game-number">GAME 1 · BEGINNER</span>
+          <span class="door2-game-icon" aria-hidden="true">🌱</span>
+          <h3>Beginner Roleplay</h3>
+          <p>Play three two-person information-gap scenarios with private customer prompts, Vietnamese speech bubbles, and a guided menu.</p>
+          <button class="door2-button door2-button-primary" type="button" data-launch-game="beginner">PLAY BEGINNER GAME <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="door2-game-card">
+          <span class="door2-game-number">GAME 2 · ORIGINAL</span>
+          <span class="door2-game-icon" aria-hidden="true">☕</span>
+          <h3>Original Roleplay</h3>
+          <p>Practice the complete English conversation experience.</p>
+          <button class="door2-button door2-button-primary" type="button" data-launch-game="original">PLAY ORIGINAL GAME <span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="door2-game-view" id="beginner-game" aria-labelledby="beginner-title" hidden>
+      <div class="door2-game-topbar">
+        <button class="door2-button door2-button-secondary" type="button" data-return-selection>← Game selection</button>
+        <span class="door2-mode-pill">BEGINNER ROLEPLAY</span>
+      </div>
+      <header class="door2-game-heading">
+        <p class="door2-eyebrow">CUSTOMER AND SERVER ROLEPLAY</p>
+        <h2 id="beginner-title">Coffee Shop: Customer and Server</h2>
+        <p>Keep the customer's private instructions hidden from the server. Speak, listen, build the order, then switch roles.</p>
+      </header>
+
+      <section class="door2-scenario-picker" data-beginner-scenarios aria-labelledby="beginner-scenario-title">
+        <p class="door2-speaker-label">SCENARIO SELECTOR</p>
+        <h3 id="beginner-scenario-title">Choose a coffee shop conversation</h3>
+        <p class="door2-setup-note">The customer reads the private prompt first. Pass the device to the server only after the customer is ready.</p>
+        <div class="door2-role-assignment" data-role-assignment aria-live="polite"></div>
+        <div class="door2-scenario-role-actions">
+          <button class="door2-button door2-button-secondary" type="button" data-switch-roles>Switch roles</button>
+          <span data-scenario-role-note>Scenario 1 starts with Student A as customer.</span>
+        </div>
+        <div class="door2-scenario-grid">
+          <button class="door2-scenario-choice" type="button" data-scenario="1">
+            <span class="door2-scenario-number">SCENARIO 1 · VERY EASY</span>
+            <strong>Welcome a Guest</strong>
+            <span>Water and tea</span>
+          </button>
+          <button class="door2-scenario-choice" type="button" data-scenario="2">
+            <span class="door2-scenario-number">SCENARIO 2 · EASY</span>
+            <strong>Choose Your Drink</strong>
+            <span>Hot coffee with milk and sugar</span>
+          </button>
+          <button class="door2-scenario-choice" type="button" data-scenario="3">
+            <span class="door2-scenario-number">SCENARIO 3 · BEGINNER CHALLENGE</span>
+            <strong>Special Drink Request</strong>
+            <span>Hot tea with a special request</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="door2-role-screen door2-customer-screen" data-customer-screen aria-labelledby="customer-role-title" hidden>
+        <div class="door2-role-heading">
+          <div class="door2-role-avatar" aria-hidden="true">🧑‍🦱</div>
+          <div>
+            <p class="door2-speaker-label">CUSTOMER VIEW · PRIVATE</p>
+            <h3 id="customer-role-title">Customer</h3>
+            <p data-customer-student></p>
+          </div>
+        </div>
+        <div class="door2-private-note">
+          <strong>YOUR ORDER</strong>
+          <p data-private-order-note>Read each speech bubble aloud. Keep your order private from the server.</p>
+          <strong class="door2-private-order-label">You want:</strong>
+          <ul class="door2-private-order" data-private-order></ul>
+        </div>
+        <div class="door2-speech-bubbles" data-customer-bubbles aria-label="Customer order phrases"></div>
+        <details class="door2-extra-phrases">
+          <summary>More conversation phrases</summary>
+          <p>Use these optional lines if they fit your conversation.</p>
+          <div class="door2-speech-bubbles" data-customer-extras></div>
+        </details>
+        <div class="door2-role-actions">
+          <button class="door2-button door2-button-secondary" type="button" data-customer-return>← Choose a different scenario</button>
+          <button class="door2-button door2-button-primary" type="button" data-pass-to-server>Pass device to server <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="door2-role-screen door2-server-screen" data-server-screen aria-labelledby="server-role-title" hidden>
+        <div class="door2-role-heading">
+          <div class="door2-role-avatar door2-server-avatar" aria-hidden="true">👩‍🍳</div>
+          <div>
+            <p class="door2-speaker-label">SERVER VIEW</p>
+            <h3 id="server-role-title">WELCOME TO OUR COFFEE SHOP!</h3>
+            <p data-server-student>Listen to the customer, select each requested item, and record their preferences.</p>
+          </div>
+        </div>
+        <section class="door2-server-phrases" aria-labelledby="server-phrases-title">
+          <div>
+            <p class="door2-speaker-label">SPEAKING HELP</p>
+            <h4 id="server-phrases-title">Useful things to say</h4>
+            <p>Choose a phrase to practise saying it aloud.</p>
+          </div>
+          <div class="door2-server-phrase-list" data-server-phrases></div>
+        </section>
+
+        <div class="door2-server-layout">
+          <section class="door2-menu-panel" aria-labelledby="menu-title">
+            <div class="door2-panel-heading">
+              <div>
+                <p class="door2-speaker-label">CAFÉ MENU</p>
+                <h4 id="menu-title">Coffee Shop Menu</h4>
+              </div>
+              <span class="door2-menu-icon" aria-hidden="true">☕</span>
+            </div>
+            <div class="door2-menu-list" data-menu-list></div>
+          </section>
+
+          <aside class="door2-order-panel" aria-labelledby="order-summary-title">
+            <p class="door2-speaker-label">ORDER TICKET</p>
+            <h4 id="order-summary-title">Your order</h4>
+            <div class="door2-preferences">
+              <label>Temperature
+                <select data-preference="temperature">
+                  <option value="not-set">Not specified</option><option value="hot">Hot</option><option value="iced">Iced</option>
+                </select>
+              </label>
+              <label>Ice
+                <select data-preference="ice">
+                  <option value="not-set">Not specified</option><option value="yes">With ice</option><option value="no">No ice</option>
+                </select>
+              </label>
+              <label>Milk
+                <select data-preference="milk">
+                  <option value="not-set">Not specified</option><option value="yes">With milk</option><option value="no">No milk</option>
+                </select>
+              </label>
+              <label>Sugar
+                <select data-preference="sugar">
+                  <option value="not-set">Not specified</option><option value="yes">With sugar</option><option value="no">No sugar</option>
+                </select>
+              </label>
+              <label>Extra drink
+                <select data-preference="extra">
+                  <option value="none">None</option><option value="tea">Extra tea</option><option value="coffee">Extra coffee</option>
+                </select>
+              </label>
+            </div>
+            <ul class="door2-order-list" data-order-list aria-live="polite"></ul>
+            <p class="door2-empty-order" data-empty-order>Your order will appear here.</p>
+            <div class="door2-order-total">
+              <span>Total quantity</span>
+              <strong data-total-quantity>0</strong>
+            </div>
+            <p class="door2-order-feedback" data-order-feedback role="status" aria-live="polite" hidden></p>
+            <section class="door2-answer-reveal" data-correct-order hidden aria-labelledby="correct-order-title">
+              <h5 id="correct-order-title">Correct order</h5>
+              <ul data-correct-order-list></ul>
+            </section>
+            <div class="door2-role-actions door2-server-actions">
+              <button class="door2-button door2-button-secondary" type="button" data-back-to-customer>Back to customer</button>
+              <button class="door2-button door2-button-primary" type="button" data-submit-order>Submit order</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="door2-completion" data-completion hidden aria-labelledby="completion-title">
+        <span class="door2-completion-icon" aria-hidden="true">🎉</span>
+        <p class="door2-eyebrow">ORDER COMPLETE</p>
+        <h2 id="completion-title">Excellent! You completed the order!</h2>
+        <p data-completion-message>Great teamwork! You listened carefully and recorded the order correctly.</p>
+        <div class="door2-role-assignment" data-completion-roles></div>
+        <div class="door2-completion-actions">
+          <button class="door2-button door2-button-secondary" type="button" data-completion-switch>Switch roles for next scenario</button>
+          <button class="door2-button door2-button-primary" type="button" data-next-scenario>Next scenario</button>
+          <button class="door2-button door2-button-primary" type="button" data-restart-beginner>Restart scenarios</button>
+          <button class="door2-button door2-button-secondary" type="button" data-return-selection>Game selection</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="door2-game-view door2-original-view" id="original-game" aria-labelledby="original-title" hidden>
+      <div class="door2-game-topbar">
+        <button class="door2-button door2-button-secondary" type="button" data-return-selection>← Game selection</button>
+        <span class="door2-mode-pill">ORIGINAL ROLEPLAY</span>
+      </div>
+      <div class="door2-original-heading">
+        <div>
+          <p class="door2-eyebrow">FULL CAFÉ CHALLENGE</p>
+          <h2 id="original-title">Original Coffee Shop Roleplay</h2>
+          <p>Choose a scenario and role. Your original game progress stays separate from Beginner Roleplay.</p>
+        </div>
+      </div>
+      <iframe class="door2-original-frame" title="Original Coffee Shop Roleplay game" loading="lazy"></iframe>
+    </section>
+  </main>
+
+  <footer class="door2-footer">
+    <span class="door2-brand-mark" aria-hidden="true">T</span>
+    <span>TeeTalkEnglish</span>
+    <span class="door2-footer-note">Practical English practice for real communication.</span>
+  </footer>
+</body>
+</html>

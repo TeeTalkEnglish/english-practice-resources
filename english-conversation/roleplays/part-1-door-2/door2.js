@@ -172,8 +172,6 @@
 
   const preferenceText = (key, value) => {
     const labels = {
-      temperature: { hot: 'Hot', iced: 'Iced' },
-      ice: { yes: 'With ice', no: 'No ice' },
       milk: { yes: 'With milk', no: 'No milk' },
       sugar: { yes: 'With sugar', no: 'No sugar' },
       extra: { tea: 'Extra tea', coffee: 'Extra coffee' }

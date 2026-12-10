@@ -1388,26 +1388,15 @@
     // =========================================================================
     const MENU_ITEMS = [
       {
-        id: 'iced-coffee',
-        name: 'Iced Coffee',
-        viName: 'Cà phê đá',
-        category: 'Coffee',
-        basePrice: 4.00,
-        priceRange: '$3.50–$4.75',
-        svg: SVG_ART.coffeeIced,
-        customizable: true,
-        defaults: { size: 'Medium', milk: 'No milk', sugar: 'Regular sugar', ice: 'Regular ice', extra: false }
-      },
-      {
-        id: 'hot-coffee',
-        name: 'Hot Coffee',
-        viName: 'Cà phê nóng',
+        id: 'coffee',
+        name: 'Coffee',
+        viName: 'Cà phê',
         category: 'Coffee',
         basePrice: 3.25,
         priceRange: '$2.75–$4.00',
         svg: SVG_ART.coffeeHot,
         customizable: true,
-        defaults: { size: 'Medium', milk: 'No milk', sugar: 'Regular sugar', ice: 'Hot', extra: false }
+        defaults: { size: 'Medium', milk: 'No milk', sugar: 'Regular sugar', ice: null, extra: false }
       },
       {
         id: 'iced-latte',
@@ -1546,15 +1535,15 @@
         id: 'sc-02',
         number: '02',
         title: 'Ordering for Two People',
-        description: 'Order a Large Hot Coffee with Less sugar and a Medium Matcha Boba Tea with Less ice.',
+        description: 'Order a Large Coffee with Less sugar and a Medium Matcha Boba Tea with Less ice.',
         artBg: '#E4F1EC',
         svg: SVG_ART.sc02,
         budget: 11.00,
         goals: [
           {
-            label: 'Order 1 Large Hot Coffee with Less sugar',
-            vi: 'Gọi 1 ly Cà phê nóng cỡ lớn, ít đường',
-            speak: 'I would like one Large Hot Coffee with less sugar, please.'
+            label: 'Order 1 Large Coffee with Less sugar',
+            vi: 'Gọi 1 ly Cà phê cỡ lớn, ít đường',
+            speak: 'I would like one Large Coffee with less sugar, please.'
           },
           {
             label: 'Order 1 Medium Matcha Boba Tea with Less ice',
@@ -1572,13 +1561,13 @@
             title: '1. Greeting & Ordering',
             phrases: [
               { en: 'Hello! I am ordering two drinks for two people.', vi: 'Xin chào! Mình gọi hai đồ uống cho hai người.' },
-              { en: 'I would like a Large Hot Coffee and a Medium Matcha Boba Tea.', vi: 'Cho mình một Cà phê nóng cỡ lớn và một Trà sữa trân châu Matcha cỡ vừa.' }
+              { en: 'I would like a Large Coffee and a Medium Matcha Boba Tea.', vi: 'Cho mình một Cà phê cỡ lớn và một Trà sữa trân châu Matcha cỡ vừa.' }
             ]
           },
           {
             title: '2. Customizing',
             phrases: [
-              { en: 'Can the Hot Coffee have less sugar, please?', vi: 'Cà phê nóng cho ít đường giúp mình nhé?' },
+              { en: 'Can the Coffee have less sugar, please?', vi: 'Cà phê cho ít đường giúp mình nhé?' },
               { en: 'Please make the Matcha Boba Tea with less ice.', vi: 'Làm Trà sữa trân châu Matcha ít đá giúp mình nhé.' }
             ]
           },
@@ -1591,7 +1580,7 @@
           }
         ],
         targetItems: [
-          { itemId: 'hot-coffee', name: 'Hot Coffee', qty: 1, size: 'Large', milk: null, sugar: 'Less sugar', ice: null, extra: false },
+          { itemId: 'coffee', name: 'Coffee', qty: 1, size: 'Large', milk: null, sugar: 'Less sugar', ice: null, extra: false },
           { itemId: 'matcha-boba', name: 'Matcha Boba Tea', qty: 1, size: 'Medium', milk: null, sugar: null, ice: 'Less ice', extra: false }
         ]
       },

@@ -9,7 +9,6 @@ window.CoffeeShopGameData = {
     { id: 'good-morning', en: 'Good morning!', vi: 'Chào buổi sáng!', scenarios: [1, 2], role: 'server', audioAvailable: true },
     { id: 'good-afternoon', en: 'Good afternoon!', vi: 'Chào buổi chiều!', scenarios: [1, 2], role: 'server', audioAvailable: true },
     { id: 'welcome', en: 'Welcome!', vi: 'Chào mừng!', scenarios: [1, 3], role: 'server', audioAvailable: true },
-    { id: 'anything-else', en: 'Anything else?', vi: 'Còn gì nữa không?', scenarios: [2, 3], role: 'server', audioAvailable: true },
     { id: 'goodbye', en: 'Goodbye!', vi: 'Tạm biệt!', scenarios: [1, 3], role: 'both', audioAvailable: true },
     { id: 'thank-you', en: 'Thank you!', vi: 'Cảm ơn!', scenarios: [1, 2, 3], role: 'both', audioAvailable: true },
     { id: 'youre-welcome', en: "You're welcome!", vi: 'Không có gì!', scenarios: [1, 3], role: 'server', audioAvailable: true },
@@ -21,7 +20,6 @@ window.CoffeeShopGameData = {
     { id: 'coffee-please', en: 'Coffee, please.', vi: 'Cho tôi cà phê, làm ơn.', scenarios: [1, 2], role: 'customer', audioAvailable: true },
     { id: 'tea-please', en: 'Tea, please!', vi: 'Cho tôi trà, làm ơn.', scenarios: [1], role: 'customer', audioAvailable: true },
     { id: 'coffee-and-tea', en: 'Coffee and tea, please.', vi: 'Cho tôi cà phê và trà.', scenarios: [1], role: 'customer', audioAvailable: true },
-    { id: 'more-tea-please', en: 'More tea, please.', vi: 'Cho tôi thêm trà.', scenarios: [3], role: 'customer', audioAvailable: true },
     { id: 'coffee-with-milk', en: 'Coffee with milk, please.', vi: 'Cho tôi cà phê với sữa.', scenarios: [2], role: 'customer', audioAvailable: true },
     { id: 'coffee-with-sugar', en: 'Coffee with sugar, please.', vi: 'Cho tôi cà phê với đường.', scenarios: [2], role: 'customer', audioAvailable: true },
     { id: 'no-coffee-thank-you', en: 'No coffee, thank you.', vi: 'Không cà phê, cảm ơn.', scenarios: [1, 3], role: 'customer', audioAvailable: true },
@@ -48,7 +46,7 @@ window.CoffeeShopGameData = {
       optionalCustomerPhrases: ['tea-please', 'no-coffee-thank-you'],
       serverPhrases: ['hello', 'welcome', 'coffee-or-tea', 'tea-or-coffee', 'milk-or-sugar', 'good-morning', 'good-afternoon', 'youre-welcome', 'goodbye'],
       menu: ['water', 'tea', 'coffee', 'milk', 'orangeJuice'],
-      expected: { items: { water: 1, tea: 1 }, milk: 'not-set', sugar: 'not-set', extra: 'none' }
+      expected: { items: { water: 1, tea: 1 }, milk: 'not-set', sugar: 'not-set' }
     },
     {
       id: 'choose-your-drink',
@@ -59,22 +57,22 @@ window.CoffeeShopGameData = {
       orderNote: ['One coffee.', 'Milk.', 'Sugar.'],
       customerPhrases: ['hello', 'coffee-please', 'coffee-with-milk', 'coffee-with-sugar', 'thank-you'],
       optionalCustomerPhrases: ['coffee-please'],
-      serverPhrases: ['good-morning', 'good-afternoon', 'coffee-or-tea', 'tea-or-coffee', 'milk-or-sugar', 'more-milk', 'anything-else', 'thank-you'],
+      serverPhrases: ['good-morning', 'good-afternoon', 'coffee-or-tea', 'tea-or-coffee', 'milk-or-sugar', 'more-milk', 'thank-you'],
       menu: ['water', 'tea', 'coffee', 'milk', 'sugar'],
-      expected: { items: { coffee: 1, milk: 1, sugar: 1 }, milk: 'yes', sugar: 'yes', extra: 'none' }
+      expected: { items: { coffee: 1, milk: 1, sugar: 1 }, milk: 'yes', sugar: 'yes' }
     },
     {
       id: 'special-drink-request',
       number: 3,
-      title: 'Special Drink Request',
+      title: 'No Milk and No Sugar',
       difficulty: 'Beginner Challenge',
-      situation: 'The customer wants tea with extra tea, no milk, and no sugar.',
-      orderNote: ['One tea.', 'More tea.', 'No milk.', 'No sugar.'],
-      customerPhrases: ['hello', 'tea-please', 'more-tea-please', 'no-milk-no-sugar', 'thank-you-goodbye'],
+      situation: 'The customer wants tea with no milk and no sugar.',
+      orderNote: ['One tea.', 'No milk.', 'No sugar.'],
+      customerPhrases: ['hello', 'tea-please', 'no-milk-no-sugar', 'thank-you-goodbye'],
       optionalCustomerPhrases: ['tea-please', 'no-coffee-thank-you'],
-      serverPhrases: ['welcome', 'tea-or-coffee', 'milk-or-sugar', 'anything-else', 'thank-you', 'youre-welcome', 'goodbye'],
+      serverPhrases: ['welcome', 'tea-or-coffee', 'milk-or-sugar', 'thank-you', 'youre-welcome', 'goodbye'],
       menu: ['water', 'tea', 'coffee', 'milk', 'sugar'],
-      expected: { items: { tea: 1 }, milk: 'no', sugar: 'no', extra: 'tea' }
+      expected: { items: { tea: 1 }, milk: 'no', sugar: 'no' }
     }
   ]
 };

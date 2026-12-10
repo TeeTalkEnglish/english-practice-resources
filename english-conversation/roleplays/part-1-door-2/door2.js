@@ -173,8 +173,7 @@
   const preferenceText = (key, value) => {
     const labels = {
       milk: { yes: 'With milk', no: 'No milk' },
-      sugar: { yes: 'With sugar', no: 'No sugar' },
-      extra: { tea: 'Extra tea', coffee: 'Extra coffee' }
+      sugar: { yes: 'With sugar', no: 'No sugar' }
     };
     return labels[key][value];
   };

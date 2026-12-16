@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Choose a beginner-guided or original interactive café ordering roleplay.">
+  <meta name="description" content="Choose a beginner, intermediate, or original interactive café ordering roleplay.">
   <title>Part 1 · Door 2 — At the Coffee Shop | TeeTalkEnglish</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,7 +53,14 @@
           <button class="door2-button door2-button-primary" type="button" data-launch-game="beginner">PLAY BEGINNER GAME <span aria-hidden="true">→</span></button>
         </article>
         <article class="door2-game-card">
-          <span class="door2-game-number">GAME 2 · ORIGINAL</span>
+          <span class="door2-game-number">GAME 2 · INTERMEDIATE</span>
+          <span class="door2-game-icon" aria-hidden="true">☕</span>
+          <h3>Intermediate Roleplay</h3>
+          <p>Practise longer customer and server combinations for coffee, size, sugar, milk, and payment.</p>
+          <button class="door2-button door2-button-primary" type="button" data-launch-game="intermediate">PLAY INTERMEDIATE GAME <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="door2-game-card">
+          <span class="door2-game-number">GAME 3 · ORIGINAL</span>
           <span class="door2-game-icon" aria-hidden="true">☕</span>
           <h3>Original Roleplay</h3>
           <p>Practice the complete English conversation experience.</p>
@@ -170,6 +177,21 @@
               <label>Sugar
                 <select data-preference="sugar">
                   <option value="not-set">Not specified</option><option value="yes">With sugar</option><option value="no">No sugar</option>
+                </select>
+              </label>
+              <label data-intermediate-preference="temperature" hidden>Hot or iced
+                <select data-preference="temperature">
+                  <option value="not-set">Not specified</option><option value="hot">Hot coffee</option><option value="iced">Iced coffee</option>
+                </select>
+              </label>
+              <label data-intermediate-preference="size" hidden>Size
+                <select data-preference="size">
+                  <option value="not-set">Not specified</option><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option>
+                </select>
+              </label>
+              <label data-intermediate-preference="payment" hidden>Cash or card
+                <select data-preference="payment">
+                  <option value="not-set">Not specified</option><option value="cash">Cash</option><option value="card">Card</option>
                 </select>
               </label>
             </div>

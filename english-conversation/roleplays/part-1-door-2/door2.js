@@ -1,6 +1,14 @@
 (() => {
-  const { scenarios, menuItems, vocabulary } = window.CoffeeShopGameData;
-  const phrasesById = Object.fromEntries(vocabulary.map((phrase) => [phrase.id, phrase]));
+  const {
+    scenarios,
+    intermediateScenarios = [],
+    menuItems,
+    vocabulary,
+    intermediateVocabulary = []
+  } = window.CoffeeShopGameData;
+  const phrasesById = Object.fromEntries([...vocabulary, ...intermediateVocabulary].map((phrase) => [phrase.id, phrase]));
+  let gameMode = 'beginner';
+  const activeScenarios = () => gameMode === 'intermediate' ? intermediateScenarios : scenarios;
   const defaultRoles = {
     1: { customer: 'A', server: 'B' },
     2: { customer: 'B', server: 'A' },
@@ -173,7 +181,10 @@
   const preferenceText = (key, value) => {
     const labels = {
       milk: { yes: 'With milk', no: 'No milk' },
-      sugar: { yes: 'With sugar', no: 'No sugar' }
+      sugar: { yes: 'With sugar', no: 'No sugar' },
+      temperature: { hot: 'Hot coffee', iced: 'Iced coffee' },
+      size: { small: 'Small', medium: 'Medium', large: 'Large' },
+      payment: { cash: 'Cash', card: 'Card' }
     };
     return labels[key][value];
   };
@@ -229,7 +240,10 @@
     const expected = selectedScenario.expected;
     const allItemIds = new Set([...selectedScenario.menu, ...Object.keys(order), ...Object.keys(expected.items)]);
     const itemsMatch = Array.from(allItemIds).every((itemId) => (order[itemId] || 0) === (expected.items[itemId] || 0));
-    const preferencesMatch = Object.keys(preferences).every((key) => preferences[key].value === expected[key]);
+    const preferencesMatch = Object.keys(preferences).every((key) => {
+      const expectedValue = expected[key] ?? 'not-set';
+      return preferences[key].value === expectedValue;
+    });
     return itemsMatch && preferencesMatch;
   };
 
@@ -242,12 +256,55 @@
     showScreen('scenario');
   };
 
+  const configureGameMode = () => {
+    const isIntermediate = gameMode === 'intermediate';
+    document.querySelector('.door2-mode-pill').textContent =
+      isIntermediate ? 'INTERMEDIATE ROLEPLAY' : 'BEGINNER ROLEPLAY';
+    document.getElementById('beginner-title').textContent =
+      isIntermediate ? 'Coffee Shop: Intermediate Customer and Server' : 'Coffee Shop: Customer and Server';
+    document.getElementById('server-role-title').textContent =
+      isIntermediate ? 'Welcome. Menu.' : 'WELCOME TO OUR COFFEE SHOP!';
+    document.querySelector('[data-beginner-scenarios] h3').textContent =
+      isIntermediate ? 'Choose an intermediate coffee shop conversation' : 'Choose a coffee shop conversation';
+    document.querySelector('[data-beginner-scenarios] .door2-setup-note').textContent =
+      isIntermediate
+        ? 'The customer reads the private prompt first. Use longer combinations of familiar words in the conversation.'
+        : "The customer's private instructions are hidden from the server.";
+
+    document.querySelectorAll('[data-intermediate-preference]').forEach((label) => {
+      label.hidden = !isIntermediate;
+    });
+
+    ['milk', 'sugar'].forEach((key) => {
+      const noOption = Array.from(preferences[key].options).find((option) => option.value === 'no');
+      if (noOption) noOption.hidden = isIntermediate;
+    });
+
+    const modeScenarios = activeScenarios();
+    const beginnerDescriptions = ['Water and tea', 'Coffee with milk and sugar', 'Tea without milk or sugar'];
+    document.querySelectorAll('[data-scenario]').forEach((button) => {
+      const scenario = modeScenarios.find((item) => item.number === Number(button.dataset.scenario));
+      if (!scenario) return;
+      button.querySelector('.door2-scenario-number').textContent =
+        `SCENARIO ${scenario.number} · ${scenario.difficulty.toUpperCase()}`;
+      button.querySelector('strong').textContent = scenario.title;
+      button.querySelector('span:last-child').textContent =
+        isIntermediate
+          ? scenario.orderNote.slice(0, 2).join(' · ')
+          : beginnerDescriptions[scenario.number - 1];
+    });
+  };
+
   document.querySelectorAll('[data-launch-game]').forEach((button) => {
     button.addEventListener('click', () => {
       picker.hidden = true;
-      beginnerScreen.hidden = button.dataset.launchGame !== 'beginner';
+      beginnerScreen.hidden = !['beginner', 'intermediate'].includes(button.dataset.launchGame);
       originalScreen.hidden = button.dataset.launchGame !== 'original';
-      if (button.dataset.launchGame === 'beginner') resetScenario();
+      if (['beginner', 'intermediate'].includes(button.dataset.launchGame)) {
+        gameMode = button.dataset.launchGame;
+        configureGameMode();
+        resetScenario();
+      }
       if (button.dataset.launchGame === 'original' && !originalFrame.src) {
         originalFrame.src = '../coffee-shop/index.html';
       }
@@ -266,7 +323,7 @@
 
   document.querySelectorAll('[data-scenario]').forEach((button) => {
     button.addEventListener('click', () => {
-      selectedScenario = scenarios.find((scenario) => scenario.number === Number(button.dataset.scenario));
+      selectedScenario = activeScenarios().find((scenario) => scenario.number === Number(button.dataset.scenario));
       rolePreview = selectedScenario.number;
       order = {};
       Object.values(preferences).forEach((control) => { control.value = control.options[0].value; });
@@ -313,7 +370,8 @@
   });
 
   document.querySelector('[data-completion-switch]').addEventListener('click', () => {
-    const nextScenario = selectedScenario.number < scenarios.length ? selectedScenario.number + 1 : 1;
+    const modeScenarios = activeScenarios();
+    const nextScenario = selectedScenario.number < modeScenarios.length ? selectedScenario.number + 1 : 1;
     const currentRoles = roles[nextScenario];
     roles[nextScenario] = { customer: currentRoles.server, server: currentRoles.customer };
     rolePreview = nextScenario;
@@ -321,7 +379,8 @@
   });
 
   document.querySelector('[data-next-scenario]').addEventListener('click', () => {
-    rolePreview = selectedScenario.number < scenarios.length ? selectedScenario.number + 1 : 1;
+    const modeScenarios = activeScenarios();
+    rolePreview = selectedScenario.number < modeScenarios.length ? selectedScenario.number + 1 : 1;
     selectedScenario = null;
     order = {};
     resetAttempt();

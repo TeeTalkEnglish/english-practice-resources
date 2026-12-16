@@ -30,6 +30,8 @@ window.CoffeeShopGameData = {
     water: { id: 'water', en: 'Water', vi: 'Nước', icon: '💧' },
     tea: { id: 'tea', en: 'Tea', vi: 'Trà', icon: '🍵' },
     coffee: { id: 'coffee', en: 'Coffee', vi: 'Cà phê', icon: '☕' },
+    hotCoffee: { id: 'hotCoffee', en: 'Hot coffee', vi: 'Cà phê nóng', icon: '☕' },
+    icedCoffee: { id: 'icedCoffee', en: 'Iced coffee', vi: 'Cà phê đá', icon: '🧊' },
     milk: { id: 'milk', en: 'Milk', vi: 'Sữa', icon: '🥛' },
     sugar: { id: 'sugar', en: 'Sugar', vi: 'Đường', icon: '🧂' },
     orangeJuice: { id: 'orangeJuice', en: 'Orange Juice', vi: 'Nước cam', icon: '🍊' }
@@ -73,6 +75,61 @@ window.CoffeeShopGameData = {
       serverPhrases: ['welcome', 'tea-or-coffee', 'milk-or-sugar', 'thank-you', 'youre-welcome', 'goodbye'],
       menu: ['water', 'tea', 'coffee', 'milk', 'sugar'],
       expected: { items: { tea: 1 }, milk: 'no', sugar: 'no' }
+    }
+  ],
+  intermediateVocabulary: [
+    { id: 'welcome', en: 'Welcome.', vi: 'Chào mừng!', role: 'server', audioAvailable: true },
+    { id: 'menu', en: 'Menu.', vi: 'Thực đơn.', role: 'server', audioAvailable: true },
+    { id: 'coffee-or-tea', en: 'Coffee or tea?', vi: 'Cà phê hay trà?', role: 'server', audioAvailable: true },
+    { id: 'coffee-temperature', en: 'Hot coffee or iced coffee?', vi: 'Cà phê nóng hay cà phê đá?', role: 'server', audioAvailable: true },
+    { id: 'coffee-size', en: 'Small, medium, or large?', vi: 'Nhỏ, vừa hay lớn?', role: 'server', audioAvailable: true },
+    { id: 'sugar-and-milk', en: 'Sugar and milk?', vi: 'Đường và sữa?', role: 'server', audioAvailable: true },
+    { id: 'cash-or-card', en: 'Cash or card?', vi: 'Tiền mặt hay thẻ?', role: 'server', audioAvailable: true },
+    { id: 'hot-coffee-medium-sugar-milk', en: 'Hot coffee, medium, with sugar and milk.', vi: 'Cà phê nóng, cỡ vừa, với đường và sữa.', role: 'customer', audioAvailable: true },
+    { id: 'iced-coffee-large-milk', en: 'Iced coffee, large, with milk.', vi: 'Cà phê đá, cỡ lớn, với sữa.', role: 'customer', audioAvailable: true },
+    { id: 'iced-coffee-small-sugar', en: 'Iced coffee, small, with sugar.', vi: 'Cà phê đá, cỡ nhỏ, với đường.', role: 'customer', audioAvailable: true },
+    { id: 'cash', en: 'Cash.', vi: 'Tiền mặt.', role: 'customer', audioAvailable: true },
+    { id: 'card', en: 'Card.', vi: 'Thẻ.', role: 'customer', audioAvailable: true }
+  ],
+  intermediateScenarios: [
+    {
+      id: 'hot-coffee-medium',
+      number: 1,
+      title: 'Hot Coffee and a Medium Size',
+      difficulty: 'Intermediate',
+      situation: 'A customer enters, looks at the menu, and orders hot coffee with sugar and milk.',
+      orderNote: ['Hot coffee.', 'Medium.', 'With sugar and milk.', 'Cash.'],
+      customerPhrases: ['hot-coffee-medium-sugar-milk', 'cash'],
+      optionalCustomerPhrases: [],
+      serverPhrases: ['welcome', 'menu', 'coffee-temperature', 'coffee-size', 'sugar-and-milk', 'cash-or-card'],
+      menu: ['hotCoffee', 'icedCoffee', 'milk', 'sugar'],
+      expected: { items: { hotCoffee: 1 }, milk: 'yes', sugar: 'yes', temperature: 'hot', size: 'medium', payment: 'cash' }
+    },
+    {
+      id: 'iced-coffee-large',
+      number: 2,
+      title: 'Iced Coffee and a Large Size',
+      difficulty: 'Intermediate',
+      situation: 'A customer enters, looks at the menu, and orders iced coffee with milk.',
+      orderNote: ['Iced coffee.', 'Large.', 'With milk.', 'Card.'],
+      customerPhrases: ['iced-coffee-large-milk', 'card'],
+      optionalCustomerPhrases: [],
+      serverPhrases: ['welcome', 'menu', 'coffee-temperature', 'coffee-size', 'sugar-and-milk', 'cash-or-card'],
+      menu: ['hotCoffee', 'icedCoffee', 'milk', 'sugar'],
+      expected: { items: { icedCoffee: 1 }, milk: 'yes', sugar: 'not-set', temperature: 'iced', size: 'large', payment: 'card' }
+    },
+    {
+      id: 'iced-coffee-small',
+      number: 3,
+      title: 'Iced Coffee and a Small Size',
+      difficulty: 'Intermediate',
+      situation: 'A customer enters, looks at the menu, and orders iced coffee with sugar.',
+      orderNote: ['Iced coffee.', 'Small.', 'With sugar.', 'Cash.'],
+      customerPhrases: ['iced-coffee-small-sugar', 'cash'],
+      optionalCustomerPhrases: [],
+      serverPhrases: ['welcome', 'menu', 'coffee-temperature', 'coffee-size', 'sugar-and-milk', 'cash-or-card'],
+      menu: ['hotCoffee', 'icedCoffee', 'milk', 'sugar'],
+      expected: { items: { icedCoffee: 1 }, milk: 'not-set', sugar: 'yes', temperature: 'iced', size: 'small', payment: 'cash' }
     }
   ]
 };

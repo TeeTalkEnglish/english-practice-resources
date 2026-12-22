@@ -18,6 +18,26 @@ copyButtons.forEach((button) => {
   });
 });
 
+document.querySelectorAll('[data-copy-link]').forEach((button) => {
+  button.addEventListener('click', async () => {
+    const originalLabel = button.textContent;
+    const lessonUrl = new URL(button.dataset.copyLink, document.baseURI).href;
+    try {
+      await navigator.clipboard.writeText(lessonUrl);
+      button.textContent = 'Copied!';
+      button.setAttribute('aria-label', 'Lesson link copied to clipboard');
+    } catch (error) {
+      console.error('Unable to copy lesson link:', error);
+      button.textContent = 'Copy unavailable';
+      button.setAttribute('aria-label', 'Unable to copy lesson link');
+    }
+    window.setTimeout(() => {
+      button.textContent = originalLabel;
+      button.removeAttribute('aria-label');
+    }, 1800);
+  });
+});
+
 const challenges = [
   {
     message: '“Hey, are you still coming tonight?”',

@@ -175,7 +175,7 @@ h1 em { color: var(--yellow); font-style: normal; }
 .english-conversation-page .path-card .button { align-self: flex-start; margin-top: auto; }
 .english-conversation-page .section-lede { max-width: 680px; color: var(--ink-soft); }
 .english-conversation-page .curriculum { list-style: none; margin: 34px 0 0; padding: 0; border-top: 1px solid var(--line); }
-.english-conversation-page .curriculum li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.english-conversation-page .curriculum li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .english-conversation-page .lesson-number { color: var(--coral); font: 24px var(--serif); }
 .english-conversation-page .lesson-title { display: block; color: var(--teal-dark); font-weight: 800; }
 .english-conversation-page a.lesson-title { text-decoration: none; }
@@ -184,6 +184,8 @@ h1 em { color: var(--yellow); font-style: normal; }
 .english-conversation-page .lesson-status { color: var(--ink-soft); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .english-conversation-page .lesson-status.available { color: var(--teal-dark); }
 .english-conversation-page .lesson-status.completed { color: var(--teal-dark); }
+.english-conversation-page .copy-lesson-link { padding: 7px 10px; border: 1px solid var(--line); background: transparent; color: var(--teal-dark); font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
+.english-conversation-page .copy-lesson-link:hover { border-color: var(--teal-dark); }
 .english-conversation-page .continue-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; padding: 26px 30px; background: var(--paper-deep); border-left: 4px solid var(--teal-bright); }
 .english-conversation-page .continue-card[hidden] { display: none; }
 .english-conversation-page .continue-card h2 { margin: 0 0 8px; font-size: 25px; }
@@ -196,8 +198,9 @@ h1 em { color: var(--yellow); font-style: normal; }
   .english-conversation-page .continue-card { align-items: flex-start; flex-direction: column; padding: 22px; }
 }
 @media (max-width: 600px) {
-  .english-conversation-page .curriculum li { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
+  .english-conversation-page .curriculum li { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; }
   .english-conversation-page .lesson-status { grid-column: 2; }
+  .english-conversation-page .copy-lesson-link { grid-column: 3; grid-row: 2; }
 }
 .cafe-game-page { --cafe-teal: #24B7BD; --cafe-ink: #174949; --cafe-cream: #fffaf0; --cafe-mint: #e7f6f3; }
 .cafe-game-page [hidden] { display: none !important; }

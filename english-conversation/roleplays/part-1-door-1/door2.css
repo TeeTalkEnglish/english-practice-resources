@@ -67,7 +67,7 @@ button:focus-visible, a:focus-visible {
 }
 .door2-hero { padding: clamp(26px, 5vw, 48px); border-top: 5px solid var(--door2-teal); }
 .door2-eyebrow { margin: 0 0 9px; color: var(--door2-teal-dark); font-size: 11px; font-weight: 800; letter-spacing: .13em; }
-.door2-hero h1, .door2-section-heading h2, .door2-game-heading h2, .door2-original-heading h2, .door2-completion h2 {
+.door2-hero h1, .door2-section-heading h2, .door2-game-heading h2, .door2-completion h2 {
   margin: 0;
   color: var(--door2-ink);
   font-family: Fraunces, Georgia, serif;
@@ -125,8 +125,8 @@ button:focus-visible, a:focus-visible {
 .door2-game-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
 .door2-mode-pill { padding: 7px 11px; border-radius: 999px; background: var(--door2-soft); }
 .door2-game-heading { margin: 0 0 24px; }
-.door2-game-heading h2, .door2-original-heading h2, .door2-completion h2 { font-size: clamp(28px, 4vw, 40px); }
-.door2-game-heading > p:last-child, .door2-original-heading > div > p:last-child { margin: 9px 0 0; color: var(--door2-muted); font-size: 13px; }
+.door2-game-heading h2, .door2-completion h2 { font-size: clamp(28px, 4vw, 40px); }
+.door2-game-heading > p:last-child { margin: 9px 0 0; color: var(--door2-muted); font-size: 13px; }
 .door2-speaker-label { display: block; color: var(--door2-teal-dark); font-size: 9px; font-weight: 800; letter-spacing: .12em; }
 .door2-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .door2-scenario-picker, .door2-role-screen { max-width: 850px; margin: 0 auto; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--door2-line); border-radius: 18px; background: #fffefa; }
@@ -211,8 +211,6 @@ button:focus-visible, a:focus-visible {
 .door2-server-phrase-en { color: var(--door2-ink); font-size: 11px; font-weight: 800; }
 .door2-server-phrase-vi { color: var(--door2-muted); font-size: 10px; }
 .door2-server-phrase-audio { grid-column: 2; grid-row: 1 / span 2; min-height: 34px; padding: 5px 8px; border: 1px solid var(--door2-line); border-radius: 8px; color: var(--door2-teal-dark); background: var(--door2-white); cursor: pointer; font-size: 10px; font-weight: 800; }
-.door2-original-heading { margin: 0 0 18px; }
-.door2-original-frame { display: block; width: 100%; height: min(88vh, 1050px); min-height: 700px; border: 1px solid var(--door2-line); border-radius: 14px; background: var(--door2-white); }
 .door2-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 1050px; margin: 0 auto; padding: 18px 24px 30px; color: var(--door2-ink); font-size: 12px; font-weight: 800; }
 .door2-footer-note { margin-left: auto; color: var(--door2-muted); font-size: 11px; font-weight: 400; }
 
@@ -232,7 +230,6 @@ button:focus-visible, a:focus-visible {
   .door2-server-actions { grid-template-columns: 1fr; }
   .door2-server-phrase-list { grid-template-columns: 1fr 1fr; }
   .door2-extra-phrases .door2-speech-bubbles { grid-template-columns: 1fr; }
-  .door2-original-frame { height: 82vh; min-height: 620px; border-radius: 10px; }
   .door2-footer { padding-right: 16px; padding-left: 16px; }
   .door2-footer-note { width: 100%; margin-left: 0; }
 }

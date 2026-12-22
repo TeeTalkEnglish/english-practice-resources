@@ -21,8 +21,6 @@
 
   const picker = document.getElementById('game-picker');
   const beginnerScreen = document.getElementById('beginner-game');
-  const originalScreen = document.getElementById('original-game');
-  const originalFrame = document.querySelector('.door2-original-frame');
   const scenarioPicker = document.querySelector('[data-beginner-scenarios]');
   const customerScreen = document.querySelector('[data-customer-screen]');
   const serverScreen = document.querySelector('[data-server-screen]');
@@ -298,16 +296,10 @@
   document.querySelectorAll('[data-launch-game]').forEach((button) => {
     button.addEventListener('click', () => {
       picker.hidden = true;
-      beginnerScreen.hidden = !['beginner', 'intermediate'].includes(button.dataset.launchGame);
-      originalScreen.hidden = button.dataset.launchGame !== 'original';
-      if (['beginner', 'intermediate'].includes(button.dataset.launchGame)) {
-        gameMode = button.dataset.launchGame;
-        configureGameMode();
-        resetScenario();
-      }
-      if (button.dataset.launchGame === 'original' && !originalFrame.src) {
-        originalFrame.src = '../coffee-shop/index.html';
-      }
+      beginnerScreen.hidden = false;
+      gameMode = button.dataset.launchGame;
+      configureGameMode();
+      resetScenario();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
@@ -315,7 +307,6 @@
   document.querySelectorAll('[data-return-selection]').forEach((button) => {
     button.addEventListener('click', () => {
       beginnerScreen.hidden = true;
-      originalScreen.hidden = true;
       picker.hidden = false;
       window.scrollTo({ top: picker.offsetTop, behavior: 'smooth' });
     });

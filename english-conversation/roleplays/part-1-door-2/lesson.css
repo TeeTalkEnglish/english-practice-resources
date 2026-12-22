@@ -40,6 +40,9 @@
 .speaking-follow-up { margin: 14px 0 0; padding: 12px 14px; border-left: 4px solid var(--door2-teal); border-radius: 8px; color: var(--door2-ink); background: var(--door2-soft); font-weight: 800; }
 .speaking-progress { margin: 14px 0 0; }
 .speaking-role-screen .roleplay-line { margin: 9px 0; }
+.language-toggle { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--door2-line); border-radius: 11px; background: #fff; }
+.language-option { min-height: 34px; padding: 7px 10px; border: 0; border-radius: 8px; color: var(--door2-muted); background: transparent; cursor: pointer; font-size: 11px; font-weight: 800; }
+.language-option.is-selected { color: #fff; background: var(--door2-teal-dark); }
 .activity-intro { margin: 0 0 18px; color: var(--door2-muted); font-size: 13px; }
 .vocabulary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .vocabulary-card { display: grid; grid-template-columns: 35px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 12px; border: 1px solid var(--door2-line); border-radius: 12px; background: #fff; }

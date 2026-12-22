@@ -9,13 +9,16 @@
   <script src="../assets/script.js" defer></script>
   <style>
     .category-content { max-width: 1180px; margin: 0 auto; padding: 70px 32px; }
-    .lesson-card { display: block; max-width: 620px; background: var(--white); border: 1px solid var(--line); padding: 30px; text-decoration: none; color: inherit; transition: transform .2s ease, box-shadow .2s ease; }
+    .lesson-card { max-width: 620px; background: var(--white); border: 1px solid var(--line); padding: 30px; color: inherit; transition: transform .2s ease, box-shadow .2s ease; }
     .lesson-card + .lesson-card { margin-top: 24px; }
     .lesson-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(23, 59, 59, .08); }
+    .lesson-card-main { display: block; color: inherit; text-decoration: none; }
     .lesson-card h2 { color: var(--teal-dark); font-size: 28px; margin: 0 0 13px; }
     .lesson-card p { color: var(--ink-soft); font-size: 14px; margin: 0 0 20px; }
     .lesson-card-meta { display: flex; gap: 16px; border-top: 1px solid var(--line); padding-top: 16px; color: var(--ink-soft); font-size: 12px; }
     .lesson-card-cta { color: var(--coral); font-size: 13px; font-weight: 800; margin-top: 20px; }
+    .copy-lesson-link { margin-top: 12px; padding: 8px 12px; border: 1px solid var(--line); background: transparent; color: var(--teal-dark); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .copy-lesson-link:hover { border-color: var(--teal-dark); }
     @media (max-width: 600px) { .category-content { padding: 45px 20px; }.lesson-card { padding: 22px; } }
   </style>
 </head>
@@ -43,37 +46,49 @@
         <p>Start with a focused mini-lesson and practise the language aloud.</p>
       </div>
 
-      <a class="lesson-card" href="excusing-yourself/index.html">
-        <span class="resource-card-tag">EXCUSING YOURSELF</span>
-        <h2>Excusing Yourself for a Quick Break</h2>
-        <p>Learn how to politely ask someone to wait briefly when you urgently need to use the bathroom or take a quick break.</p>
-        <div class="lesson-card-meta"><span>10-15 minutes</span><span class="meta-divider"></span><span>Beginner friendly</span></div>
-        <div class="lesson-card-cta">Start lesson <span aria-hidden="true">-&gt;</span></div>
-      </a>
+      <article class="lesson-card">
+        <a class="lesson-card-main" href="excusing-yourself/index.html">
+          <span class="resource-card-tag">EXCUSING YOURSELF</span>
+          <h2>Excusing Yourself for a Quick Break</h2>
+          <p>Learn how to politely ask someone to wait briefly when you urgently need to use the bathroom or take a quick break.</p>
+          <div class="lesson-card-meta"><span>10-15 minutes</span><span class="meta-divider"></span><span>Beginner friendly</span></div>
+          <div class="lesson-card-cta">Start lesson <span aria-hidden="true">-&gt;</span></div>
+        </a>
+        <button class="copy-lesson-link" type="button" data-copy-link="excusing-yourself/index.html">Copy lesson link</button>
+      </article>
 
-      <a class="lesson-card" href="getting-out-of-uncomfortable-situations-politely.html">
-        <span class="resource-card-tag">BOUNDARIES</span>
-        <h2>Getting Out of Uncomfortable Situations Politely</h2>
-        <p>Learn how to end conversations, set boundaries, and leave uncomfortable situations naturally while staying polite and safe.</p>
-        <div class="lesson-card-meta"><span>10-15 minutes</span><span class="meta-divider"></span><span>Beginner-intermediate</span></div>
-        <div class="lesson-card-cta">Start lesson <span aria-hidden="true">-&gt;</span></div>
-      </a>
+      <article class="lesson-card">
+        <a class="lesson-card-main" href="getting-out-of-uncomfortable-situations-politely.html">
+          <span class="resource-card-tag">BOUNDARIES</span>
+          <h2>Getting Out of Uncomfortable Situations Politely</h2>
+          <p>Learn how to end conversations, set boundaries, and leave uncomfortable situations naturally while staying polite and safe.</p>
+          <div class="lesson-card-meta"><span>10-15 minutes</span><span class="meta-divider"></span><span>Beginner-intermediate</span></div>
+          <div class="lesson-card-cta">Start lesson <span aria-hidden="true">-&gt;</span></div>
+        </a>
+        <button class="copy-lesson-link" type="button" data-copy-link="getting-out-of-uncomfortable-situations-politely.html">Copy lesson link</button>
+      </article>
 
-      <a class="lesson-card" href="expressing-discomfort-setting-boundaries.html">
-        <span class="resource-card-tag">CLEAR BOUNDARIES</span>
-        <h2>You Don't Have to Be Nice</h2>
-        <p>Practise expressing discomfort, dislike, annoyance, refusal, and personal boundaries without becoming rude or overly apologetic.</p>
-        <div class="lesson-card-meta"><span>15-20 minutes</span><span class="meta-divider"></span><span>Beginner-intermediate</span></div>
-        <div class="lesson-card-cta">Start lesson <span aria-hidden="true">-&gt;</span></div>
-      </a>
+      <article class="lesson-card">
+        <a class="lesson-card-main" href="expressing-discomfort-setting-boundaries.html">
+          <span class="resource-card-tag">CLEAR BOUNDARIES</span>
+          <h2>You Don't Have to Be Nice</h2>
+          <p>Practise expressing discomfort, dislike, annoyance, refusal, and personal boundaries without becoming rude or overly apologetic.</p>
+          <div class="lesson-card-meta"><span>15-20 minutes</span><span class="meta-divider"></span><span>Beginner-intermediate</span></div>
+          <div class="lesson-card-cta">Start lesson <span aria-hidden="true">-&gt;</span></div>
+        </a>
+        <button class="copy-lesson-link" type="button" data-copy-link="expressing-discomfort-setting-boundaries.html">Copy lesson link</button>
+      </article>
 
-      <a class="lesson-card" href="lesson.html?topic=anger-arguments-conflict">
-        <span class="resource-card-tag">EMOTIONS & CONFLICT</span>
-        <h2>How to Argue in English: Anger, Emotions & Conflict</h2>
-        <p>Build the language to describe anger, speak firmly during disagreements, and set boundaries without escalating conflict.</p>
-        <div class="lesson-card-meta"><span>20-25 minutes</span><span class="meta-divider"></span><span>Intermediate</span></div>
-        <div class="lesson-card-cta">Start lesson <span aria-hidden="true">-&gt;</span></div>
-      </a>
+      <article class="lesson-card">
+        <a class="lesson-card-main" href="lesson.html?topic=anger-arguments-conflict">
+          <span class="resource-card-tag">EMOTIONS & CONFLICT</span>
+          <h2>How to Argue in English: Anger, Emotions & Conflict</h2>
+          <p>Build the language to describe anger, speak firmly during disagreements, and set boundaries without escalating conflict.</p>
+          <div class="lesson-card-meta"><span>20-25 minutes</span><span class="meta-divider"></span><span>Intermediate</span></div>
+          <div class="lesson-card-cta">Start lesson <span aria-hidden="true">-&gt;</span></div>
+        </a>
+        <button class="copy-lesson-link" type="button" data-copy-link="lesson.html?topic=anger-arguments-conflict">Copy lesson link</button>
+      </article>
 
       <p style="margin-top: 42px;"><a class="final-resource-link" href="../index.html#resources">&lt;- Back to English Practice Resources</a></p>
     </div>
